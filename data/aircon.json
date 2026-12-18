@@ -1,0 +1,13 @@
+{
+  "id": "aircon",
+  "name": "エアコン",
+  "icon": "❄️",
+  "color": "#2a9d8f",
+  "ready": false,
+  "model": "",
+  "picture": "",
+  "marks": [],
+  "parts": [],
+  "settings": [],
+  "tasks": []
+}

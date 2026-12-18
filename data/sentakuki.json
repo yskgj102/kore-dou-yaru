@@ -1,0 +1,13 @@
+{
+  "id": "sentakuki",
+  "name": "洗濯機",
+  "icon": "🧺",
+  "color": "#3b7dd8",
+  "ready": false,
+  "model": "",
+  "picture": "",
+  "marks": [],
+  "parts": [],
+  "settings": [],
+  "tasks": []
+}

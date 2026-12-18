@@ -1,0 +1,13 @@
+{
+  "id": "tv",
+  "name": "テレビ",
+  "icon": "📺",
+  "color": "#6c5ce7",
+  "ready": false,
+  "model": "",
+  "picture": "",
+  "marks": [],
+  "parts": [],
+  "settings": [],
+  "tasks": []
+}

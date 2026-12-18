@@ -1,0 +1,13 @@
+{
+  "id": "kyutoki",
+  "name": "給湯器",
+  "icon": "🛁",
+  "color": "#d9534f",
+  "ready": false,
+  "model": "",
+  "picture": "",
+  "marks": [],
+  "parts": [],
+  "settings": [],
+  "tasks": []
+}
