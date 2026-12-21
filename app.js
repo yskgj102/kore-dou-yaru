@@ -87,19 +87,27 @@
   }
 
   // カップの絵（からっぽ／お湯／できあがり）
-  function cupsPicture(cups, now) {
+  const CUP = {
+    empty: { fill: 'none', level: 0 },
+    water: { fill: '#bfe3ff', level: 0.55 },
+    milk: { fill: '#f3ecdc', level: 0.55 },
+    done: { fill: '#6b3e1f', level: 0.8, made: true },
+    latte: { fill: '#c49a6c', level: 0.85, made: true },
+  };
+  function cupsPicture(cups, now, span = 1) {
     const n = cups.length;
     const w = 100;
     const parts = cups.map((st, i) => {
       const x = i * w;
-      const fill = st === 'water' ? '#bfe3ff' : st === 'done' ? '#6b3e1f' : 'none';
-      const level = st === 'empty' ? 0 : st === 'water' ? 0.55 : 0.8;
+      const c = CUP[st] || CUP.empty;
+      const fill = c.fill;
+      const level = c.level;
       const top = 30, bottom = 95, h = (bottom - top) * level;
-      const steam = st === 'done'
+      const steam = c.made
         ? `<path d="M${x + 38} 22q-6-8 0-14t0-14M${x + 52} 22q-6-8 0-14t0-14" fill="none" stroke="#b9b9b9" stroke-width="3" stroke-linecap="round"/>`
         : '';
-      const ring = i === now ? `<rect x="${x + 6}" y="4" width="${w - 12}" height="102" rx="14" fill="#fff3b0" stroke="#f0a500" stroke-width="3"/>` : '';
-      const check = st === 'done' ? `<circle cx="${x + 78}" cy="88" r="12" fill="#2e9d4f"/><path d="M${x + 72} 88l4 5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>` : '';
+      const ring = now != null && i >= now && i < now + span ? `<rect x="${x + 6}" y="4" width="${w - 12}" height="102" rx="14" fill="#fff3b0" stroke="#f0a500" stroke-width="3"/>` : '';
+      const check = c.made ? `<circle cx="${x + 78}" cy="88" r="12" fill="#2e9d4f"/><path d="M${x + 72} 88l4 5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>` : '';
       return `${ring}${steam}
         <path d="M${x + 22} ${top}h56l-5 ${bottom - top}a6 6 0 0 1-6 5h-34a6 6 0 0 1-6-5z" fill="#fff" stroke="#555" stroke-width="3"/>
         ${level ? `<clipPath id="c${i}"><path d="M${x + 22} ${top}h56l-5 ${bottom - top}a6 6 0 0 1-6 5h-34a6 6 0 0 1-6-5z"/></clipPath>
@@ -112,7 +120,7 @@
   }
 
   function framePicture(a, pic = {}) {
-    if (pic.cups) return cupsPicture(pic.cups, pic.now);
+    if (pic.cups) return cupsPicture(pic.cups, pic.now, pic.span);
     if (pic.emoji) return `<div class="picwrap"><div class="emoji">${esc(pic.emoji)}</div></div>`;
     if (pic.image) return `<div class="picwrap"><img class="photo" src="${esc(pic.image)}" alt=""></div>`;
     return bodyPicture(a, pic);
@@ -120,6 +128,7 @@
 
   // ---------- ① ホーム ----------
   function renderHome() {
+    sessionStorage.removeItem('ret');
     const ids = DATA.list.appliances;
     const buttons = ids.map((id) => {
       const a = DATA.items[id];
@@ -139,6 +148,7 @@
 
   // ---------- ② 家電ページ ----------
   function renderAppliance(a) {
+    sessionStorage.removeItem('ret');
     if (!a.ready) {
       app.innerHTML = `<section class="screen">
         ${header(a.name, '#/', a.icon)}
@@ -153,6 +163,9 @@
     const taskLink = (t, compact) => compact
       ? `<a class="task mini" href="#/a/${esc(a.id)}/${esc(t.id)}/0"><span class="tkicon">${esc(t.icon || '▶')}</span><span>${esc(t.short || t.title)}</span></a>`
       : `<a class="task" href="#/a/${esc(a.id)}/${esc(t.id)}/0"><span class="tkicon">${esc(t.icon || '▶')}</span><span>${esc(t.title)}</span></a>`;
+    const drinks = (a.drinks || []).length
+      ? `<h2>${esc((a.make && a.make.title) || 'のむ')}</h2><nav class="drinks">${a.drinks.map((d) => `<a class="drink" href="#/a/${esc(a.id)}/make/${esc(d.id)}"><span class="tkicon">${esc(d.icon || '☕')}</span><span class="dtext"><b>${esc(d.name)}</b>${d.desc ? `<small>${rich(d.desc)}</small>` : ''}</span></a>`).join('')}</nav>`
+      : '';
     const tasks = groups.map((g) => {
       const list = (a.tasks || []).filter((t) => (g.id === null ? true : t.group === g.id));
       if (!list.length) return '';
@@ -169,6 +182,7 @@
         </div>
       </div>
       ${settings ? `<ul class="settings">${settings}</ul>` : ''}
+      ${drinks}
       ${tasks}
     </section>`;
 
@@ -191,6 +205,64 @@
     });
   }
 
+  // ---------- のむ：「何を」「何杯」から手順を組み立てる ----------
+  function drinkOf(a, id) {
+    const d = (a.drinks || []).find((x) => x.id === id);
+    if (!d) return null;
+    const base = d.base && d.base !== id ? drinkOf(a, d.base) : null;
+    return base ? { ...base, ...d, vars: { ...(base.vars || {}), ...(d.vars || {}) } } : d;
+  }
+
+  function renderCount(a, d) {
+    const counts = (a.make && a.make.counts) || [1, 2, 3, 4];
+    app.innerHTML = `<section class="screen count" style="--c:${esc(a.color || '#888')}">
+      ${header(d.name, `#/a/${a.id}`, d.icon)}
+      ${d.desc ? `<p class="ddesc">${rich(d.desc)}</p>` : ''}
+      <p class="lead">何杯つくる？</p>
+      <nav class="counts">${counts.map((c) => `<a class="cnt" href="#/a/${esc(a.id)}/make/${esc(d.id)}/${c}/0"><b>${c}杯</b><span>${esc(d.icon || '☕').repeat(c)}</span></a>`).join('')}</nav>
+    </section>`;
+  }
+
+  // {n} などの差しこみ。文字列の中だけを置きかえる
+  function fill(obj, vars) {
+    const json = JSON.stringify(obj).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? JSON.stringify(String(vars[k])).slice(1, -1) : m));
+    return JSON.parse(json);
+  }
+
+  function buildMake(a, d, n) {
+    const m = a.make || {};
+    const frames = [];
+    const vars0 = { done: 'done', ...(d.vars || {}), n, name: d.name, each: n > 1 ? 'それぞれに、' : '' };
+    const add = (list, ctx = {}) => (list || []).forEach((f) => {
+      if (f.only === 'multi' && n < 2) return;
+      if (f.only === 'single' && n !== 1) return;
+      const g = fill(f, { ...vars0, ...(ctx.vars || {}) });
+      delete g.only;
+      if (g.pic && typeof g.pic.cups === 'string') {
+        const st = g.pic.cups;
+        g.pic = g.pic.all || ctx.k == null
+          ? { cups: Array(n).fill(st) }
+          : { cups: Array.from({ length: n }, (_, i) => (i < ctx.k ? vars0.done : i < ctx.k + ctx.size ? st : 'empty')), now: ctx.k, span: ctx.size };
+      }
+      frames.push(g);
+    });
+    add(m.start);
+    add(d.prep);
+    const units = [...(d.units || [])].sort((x, y) => y.size - x.size);
+    const used = {};
+    for (let k = 0; k < n && units.length;) {
+      const u = units.find((x) => x.size <= n - k) || units[units.length - 1];
+      const list = used[u.size] && u.again ? u.again : u.frames;
+      used[u.size] = true;
+      const cup = u.size > 1 ? `カップ${u.size}つ` : n === 1 ? 'カップ' : `${k + 1}つめのカップ`;
+      add(list, { k, size: u.size, vars: { cup, prev: k > 0 ? 'できたカップをどかして、' : '' } });
+      k += u.size;
+    }
+    add(d.finish);
+    add(m.end);
+    return { id: `make/${d.id}/${n}`, title: `${d.name}を${n}杯`, icon: d.icon, frames };
+  }
+
   // ---------- ③ やりたいこと（コマ送り） ----------
   function renderTask(a, t, idx) {
     const frames = t.frames || [];
@@ -198,29 +270,35 @@
     const f = frames[i] || { text: '' };
     const base = `#/a/${a.id}/${t.id}/`;
     // choices があるコマ＝「どれ？」とえらぶ目次。目次のある手順は、点（何コマめ）を出さない
-    const hasMenu = frames.some((fr) => fr.choices);
+    const hasMenu = frames.some((fr) => fr.end);
     const isEnd = i === frames.length - 1 || f.end;
     const prevIdx = f.back != null ? f.back : i > 0 ? i - 1 : null;
     const prevLabel = f.back != null ? '◀ えらぶ' : '◀ まえ';
-    const dots = hasMenu ? '' : frames.map((_, k) => `<i class="${k < i ? 'past' : k === i ? 'cur' : ''}"></i>`).join('');
+    const dots = hasMenu || frames.length > 14 ? '' : frames.map((_, k) => `<i class="${k < i ? 'past' : k === i ? 'cur' : ''}"></i>`).join('');
+    const bar = !hasMenu && frames.length > 14 ? `<div class="prog" aria-label="${frames.length}コマのうち ${i + 1}コマめ"><i style="width:${(((i + 1) / frames.length) * 100).toFixed(1)}%"></i></div>` : '';
+    let ret = null;
+    try { ret = JSON.parse(sessionStorage.getItem('ret') || 'null'); } catch (e) { ret = null; }
+    if (ret && ret.hash.startsWith(base)) ret = null;
     const choices = f.choices
-      ? `<nav class="choices ${f.choices.some((c) => c.note) ? 'list' : ''}">${f.choices.map((c) => `<a class="choice" href="${base}${c.to}">${c.image ? `<img src="${esc(c.image)}" alt="">` : ''}<span class="ctext"><b>${rich(c.label)}</b>${c.note ? `<small>${rich(c.note)}</small>` : ''}${c.act ? `<em>${rich(c.act)}</em>` : ''}</span></a>`).join('')}</nav>`
+      ? `<nav class="choices ${f.choices.some((c) => c.note) ? 'list' : ''} ${f.choices.length <= 2 ? 'few' : ''}">${f.choices.map((c) => `<a class="choice" href="${base}${c.to}">${c.image ? `<img src="${esc(c.image)}" alt="">` : ''}<span class="ctext"><b>${rich(c.label)}</b>${c.note ? `<small>${rich(c.note)}</small>` : ''}${c.act ? `<em>${rich(c.act)}</em>` : ''}</span></a>`).join('')}</nav>`
       : '';
     // ほかの手順へ飛ぶボタン（link は1つ、links は横に並べる）
     const links = f.links || (f.link ? [f.link] : []);
     const jumps = links.length
       ? `<nav class="jumps ${links.length > 1 ? 'many' : ''}">${links.map((l) => `<a class="jump" href="#/a/${esc(a.id)}/${esc(l.task)}/0">▶ ${esc(l.label)}</a>`).join('')}</nav>`
       : '';
+    const prevBtn = prevIdx != null ? `<a class="prev" href="${base}${prevIdx}">${prevLabel}</a>` : `<span class="prev off"></span>`;
+    const endBtn = ret ? `<a class="next done back2" href="${esc(ret.hash)}">つづきにもどる</a>` : `<a class="next done" href="#/a/${a.id}">おわり</a>`;
     const pager = f.choices
-      ? ''
+      ? (prevIdx != null ? `<nav class="pager">${prevBtn}<span></span></nav>` : '')
       : `<nav class="pager">
-        ${prevIdx != null ? `<a class="prev" href="${base}${prevIdx}">${prevLabel}</a>` : `<span class="prev off"></span>`}
-        ${isEnd ? `<a class="next done" href="#/a/${a.id}">おわり</a>` : `<a class="next" href="${base}${i + 1}">つぎ ▶</a>`}
+        ${prevBtn}
+        ${isEnd ? endBtn : `<a class="next" href="${base}${i + 1}">つぎ ▶</a>`}
       </nav>`;
 
     app.innerHTML = `<section class="screen frame" style="--c:${esc(a.color || '#888')}">
       ${header(t.title, `#/a/${a.id}`, a.icon)}
-      ${dots ? `<div class="dots" aria-label="${frames.length}コマのうち ${i + 1}コマめ">${dots}</div>` : ''}
+      ${dots ? `<div class="dots" aria-label="${frames.length}コマのうち ${i + 1}コマめ">${dots}</div>` : bar}
       ${f.choices && !f.pic ? '' : framePicture(a, f.pic)}
       <p class="say">${rich(f.text)}</p>
       ${f.tip ? `<div class="tip"><b>ここで迷う</b><span>${rich(f.tip)}</span></div>` : ''}
@@ -231,7 +309,15 @@
 
     // コマ送りは履歴に積まない（もどるボタンで家電ページへ一発でもどれるように）
     app.querySelectorAll('.pager a, .choice').forEach((el) => {
-      el.addEventListener('click', (e) => { e.preventDefault(); go(el.getAttribute('href'), true); });
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (el.classList.contains('back2')) sessionStorage.removeItem('ret');
+        go(el.getAttribute('href'), true);
+      });
+    });
+    // ほかの手順へ飛ぶときは、もどり先をおぼえておく（飛んだ先の最後に「つづきにもどる」）
+    app.querySelectorAll('.jump').forEach((el) => {
+      el.addEventListener('click', () => sessionStorage.setItem('ret', JSON.stringify({ hash: location.hash })));
     });
     // 左右にスワイプでもめくれる
     let sx = null, sy = null;
@@ -253,6 +339,11 @@
     window.scrollTo(0, 0);
     if (parts[0] === 'a' && DATA.items[parts[1]]) {
       const a = DATA.items[parts[1]];
+      if (parts[2] === 'make') {
+        const d = drinkOf(a, parts[3]);
+        if (d && parts[4]) return renderTask(a, buildMake(a, d, Math.max(1, parseInt(parts[4], 10) || 1)), parseInt(parts[5] || '0', 10));
+        if (d) return renderCount(a, d);
+      }
       const t = parts[2] && (a.tasks || []).find((x) => x.id === parts[2]);
       if (t) return renderTask(a, t, parseInt(parts[3] || '0', 10));
       return renderAppliance(a);

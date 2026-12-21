@@ -23,183 +23,9 @@
     { "id": "tank", "x": 86.7, "y": 43.8, "name": "水タンク" },
     { "id": "tray", "x": 30, "y": 92, "name": "トレイ" }
   ],
-  "zooms": {
-    "panel": [16, 8, 68, 54],
-    "spout": [22, 56, 56, 26],
-    "tank": [56, 8, 44, 72],
-    "tray": [8, 80, 84, 20]
-  },
-  "settings": [ "いつものアメリカーノ ＝ お湯100mL ＋ ①", "見たことのないランプ → 何も押さずに家族に連絡" ],
+  "zooms": { "panel": [16, 8, 68, 54], "spout": [22, 56, 56, 26], "tank": [56, 8, 44, 72], "tray": [8, 80, 84, 20] },
+  "settings": ["いつものアメリカーノ ＝ お湯100mL ＋ ①", "すすぎのお湯は、どうでもいいカップで受ける（トレイに出さない）", "見たことのないランプ → 何も押さずに家族に連絡"],
   "tasks": [
-    {
-      "id": "americano3",
-      "title": "アメリカーノを3人分",
-      "icon": "☕☕☕",
-      "group": "drink",
-      "frames": [
-        {
-          "pic": { "image": "images/coffee/check.svg" },
-          "text": "はじめに、この4つを見る。",
-          "tip": "水は右の横から見える。豆はフタを上げて見る。足りなければ下のボタンへ。",
-          "links": [
-            { "task": "water", "label": "水を入れる" },
-            { "task": "beans", "label": "豆を足す" },
-            { "task": "grounds", "label": "カスをすてる" }
-          ]
-        },
-        {
-          "pic": { "zoom": "panel", "parts": ["power"] },
-          "text": "ランプが全部消えていたら、左上の電源ボタンを押す。",
-          "tip": "もうランプがついていたら押さない（切れてしまう）。押すとお湯が少し出るので、カップはまだ置かない。"
-        },
-        {
-          "pic": { "zoom": "panel", "parts": ["templamp"] },
-          "text": "電源ボタンの右の、小さいランプのチカチカが止まるまで待つ。",
-          "tip": "チカチカ中は温め中。ボタンを押しても動かない。待つだけ。"
-        },
-        {
-          "pic": { "cups": [ "empty", "empty", "empty" ] },
-          "text": "カップを3つ出す。",
-          "tip": "大きめのマグカップを使う。"
-        },
-        {
-          "pic": { "cups": [ "water", "empty", "empty" ], "now": 0 },
-          "text": "1つめのカップに、お湯を100mL入れる。",
-          "tip": "100mLは、ふつうの湯のみ8分目くらい。一度はかって、カップのどこまでか覚えておくと楽。"
-        },
-        {
-          "pic": { "zoom": "spout", "parts": ["spout"] },
-          "text": "そのカップを、コーヒーの出口の真下に置く。",
-          "tip": "出口の口は2つ。その真ん中の下に。出口は上下に動かせるので、カップに近づけるとはねない。"
-        },
-        {
-          "pic": { "zoom": "panel", "marks": [1] },
-          "text": "左のまん中の ① を1回押す。",
-          "tip": "② は押さない！ ② は2杯ぶん出る。押しまちがえたら、同じボタンをもう一度押すと止まる。"
-        },
-        {
-          "pic": { "cups": [ "done", "empty", "empty" ], "now": 0 },
-          "text": "止まるまで待つ。1つめ完成。",
-          "tip": "自動で止まる（30mL）。ポタポタが終わってからカップを取る。"
-        },
-        {
-          "pic": { "cups": [ "done", "water", "empty" ], "now": 1 },
-          "text": "2つめのカップにお湯100mL → 出口の下に置く。",
-          "tip": "1つめのカップは、どかしてから置く。"
-        },
-        {
-          "pic": { "zoom": "panel", "marks": [1] },
-          "text": "また ① を1回押す。止まるまで待つ。",
-          "tip": "1つめとまったく同じ。"
-        },
-        {
-          "pic": { "cups": [ "done", "done", "water" ], "now": 2 },
-          "text": "3つめのカップにお湯100mL → 出口の下に置く。",
-          "tip": "これで最後。"
-        },
-        {
-          "pic": { "zoom": "panel", "marks": [1] },
-          "text": "① を1回押す。止まるまで待つ。",
-          "tip": "上の灰色の帯にマークが光ったら「ランプがついたとき」を見る。"
-        },
-        {
-          "pic": { "cups": [ "done", "done", "done" ] },
-          "text": "3人分できあがり！",
-          "tip": "電源は切らなくていい。しばらく使わないと自動で切れる。"
-        }
-      ]
-    },
-    {
-      "id": "japone2",
-      "title": "ジャポーネを2杯",
-      "icon": "☕☕",
-      "group": "drink",
-      "frames": [
-        {
-          "pic": { "image": "images/coffee/check.svg" },
-          "text": "はじめに、この4つを見る。",
-          "tip": "水は右の横から見える。豆はフタを上げて見る。足りなければ下のボタンへ。",
-          "links": [
-            { "task": "water", "label": "水を入れる" },
-            { "task": "beans", "label": "豆を足す" },
-            { "task": "grounds", "label": "カスをすてる" }
-          ]
-        },
-        {
-          "pic": { "zoom": "panel", "parts": ["power"] },
-          "text": "ランプが全部消えていたら、左上の電源ボタンを押す。",
-          "tip": "もうランプがついていたら押さない（切れてしまう）。押すとお湯が少し出るので、カップはまだ置かない。"
-        },
-        {
-          "pic": { "zoom": "panel", "parts": ["templamp"] },
-          "text": "電源ボタンの右の、小さいランプのチカチカが止まるまで待つ。",
-          "tip": "チカチカ中は温め中。ボタンを押しても動かない。待つだけ。"
-        },
-        {
-          "pic": { "zoom": "spout", "parts": ["spout"] },
-          "text": "カップを2つ、出口の下に左右に並べる。",
-          "tip": "大きめのマグにする。1杯 約120mL なので、小さいカップだとあふれる。"
-        },
-        {
-          "pic": { "zoom": "panel", "marks": [4] },
-          "text": "右下の ④ を1回押す。",
-          "tip": "長押ししない。押すのは1回だけ。"
-        },
-        {
-          "pic": { "zoom": "spout", "parts": ["spout"] },
-          "text": "ガリガリ → 出る → 止まる → またガリガリ → 出る。",
-          "tip": "2杯目は自動で始まる。途中で止まっても、待つ。"
-        },
-        {
-          "pic": { "cups": [ "done", "done" ] },
-          "text": "音も止まったら、できあがり！",
-          "tip": "電源は切らなくていい。しばらく使わないと自動で切れる。"
-        }
-      ]
-    },
-    {
-      "id": "japone1",
-      "title": "ジャポーネを1杯",
-      "icon": "☕",
-      "group": "drink",
-      "frames": [
-        {
-          "pic": { "image": "images/coffee/check.svg" },
-          "text": "はじめに、この4つを見る。",
-          "tip": "水は右の横から見える。豆はフタを上げて見る。足りなければ下のボタンへ。",
-          "links": [
-            { "task": "water", "label": "水を入れる" },
-            { "task": "beans", "label": "豆を足す" },
-            { "task": "grounds", "label": "カスをすてる" }
-          ]
-        },
-        {
-          "pic": { "zoom": "panel", "parts": ["power"] },
-          "text": "ランプが全部消えていたら、左上の電源ボタンを押す。",
-          "tip": "もうランプがついていたら押さない（切れてしまう）。押すとお湯が少し出るので、カップはまだ置かない。"
-        },
-        {
-          "pic": { "zoom": "panel", "parts": ["templamp"] },
-          "text": "電源ボタンの右の、小さいランプのチカチカが止まるまで待つ。",
-          "tip": "チカチカ中は温め中。ボタンを押しても動かない。待つだけ。"
-        },
-        {
-          "pic": { "zoom": "spout", "parts": ["spout"] },
-          "text": "大きめのカップを、出口の真下に置く。",
-          "tip": "1杯 約120mL。小さいカップだとあふれる。"
-        },
-        {
-          "pic": { "zoom": "panel", "marks": [3] },
-          "text": "右のまん中の ③ を1回押す。",
-          "tip": "④ は2杯ぶん。まちがえやすいので注意。"
-        },
-        {
-          "pic": { "cups": ["done"] },
-          "text": "止まったら、できあがり！",
-          "tip": "途中で止まったように見えても、音が止まるまで待つ。"
-        }
-      ]
-    },
     {
       "id": "water",
       "title": "水を入れる",
@@ -243,8 +69,8 @@
         },
         {
           "pic": { "image": "images/coffee/beans-2-inside.svg" },
-          "text": "豆は、左の大きい所に入れる。",
-          "tip": "右の格子の小さいフタは粉用。ここに豆を入れない。"
+          "text": "豆は、格子のフタをよけて、広い所に入れる。",
+          "tip": "まん中手前の格子の小さいフタは粉用。左の丸いつまみもさわらない。"
         },
         {
           "pic": { "image": "images/coffee/beans-3-amount.svg" },
@@ -267,7 +93,7 @@
       "frames": [
         {
           "pic": { "image": "images/coffee/tray-0-float.svg" },
-          "text": "トレイの浮きが穴から出てきたら、水をすてる合図。",
+          "text": "トレイの赤い浮きが穴から出てきたら、水をすてる合図。",
           "tip": "カス受けのマークがチカチカしたときも、すてる。"
         },
         {
@@ -297,12 +123,48 @@
         {
           "text": "光っているマークをさがす。押すとくわしく出る。",
           "choices": [
-            { "label": "水がチカチカ", "image": "images/coffee/lamp-water-blink-s.svg", "to": 1, "note": "水が足りない", "act": "→ 水を入れる" },
-            { "label": "水がついたまま", "image": "images/coffee/lamp-water-on-s.svg", "to": 2, "note": "タンクが奥まで入ってない", "act": "→ 押しこむ" },
-            { "label": "カス受けがチカチカ", "image": "images/coffee/lamp-grounds-blink-s.svg", "to": 3, "note": "カスがいっぱい", "act": "→ カスをすてる" },
-            { "label": "カス受けがついたまま", "image": "images/coffee/lamp-grounds-on-s.svg", "to": 4, "note": "カス受けが入っていない", "act": "→ トレイごと押しこむ" },
-            { "label": "カス受け＋注意", "image": "images/coffee/lamp-beans-s.svg", "to": 5, "note": "豆がなくなった", "act": "→ 豆を足す" },
-            { "label": "それ以外", "image": "images/coffee/lamp-warn-s.svg", "to": 6, "note": "注意だけ／ほかのランプ", "act": "→ 家族に連絡" }
+            {
+              "label": "水がチカチカ",
+              "image": "images/coffee/lamp-water-blink-s.svg",
+              "to": 1,
+              "note": "水が足りない",
+              "act": "→ 水を入れる"
+            },
+            {
+              "label": "水がついたまま",
+              "image": "images/coffee/lamp-water-on-s.svg",
+              "to": 2,
+              "note": "タンクが奥まで入ってない",
+              "act": "→ 押しこむ"
+            },
+            {
+              "label": "カス受けがチカチカ",
+              "image": "images/coffee/lamp-grounds-blink-s.svg",
+              "to": 3,
+              "note": "カスがいっぱい",
+              "act": "→ カスをすてる"
+            },
+            {
+              "label": "カス受けがついたまま",
+              "image": "images/coffee/lamp-grounds-on-s.svg",
+              "to": 4,
+              "note": "カス受けが入っていない",
+              "act": "→ トレイごと押しこむ"
+            },
+            {
+              "label": "カス受け＋注意",
+              "image": "images/coffee/lamp-beans-s.svg",
+              "to": 5,
+              "note": "豆がなくなった",
+              "act": "→ 豆を足す"
+            },
+            {
+              "label": "それ以外",
+              "image": "images/coffee/lamp-warn-s.svg",
+              "to": 6,
+              "note": "注意だけ／ほかのランプ",
+              "act": "→ 家族に連絡"
+            }
           ]
         },
         {
@@ -355,8 +217,193 @@
       ]
     }
   ],
-  "groups": [
-    { "id": "drink", "title": "のむ" },
-    { "id": "care", "title": "おていれ・こまったとき", "compact": true }
+  "groups": [{"id": "care", "title": "おていれ・こまったとき", "compact": true}],
+  "make": {
+    "title": "のむ",
+    "counts": [1, 2, 3, 4],
+    "start": [
+      {
+        "pic": { "image": "images/coffee/check.svg" },
+        "text": "はじめに、この4つを見る。",
+        "tip": "水は右の横から見える。豆はフタを上げて見る。足りなければ下のボタンへ。",
+        "links": [
+          { "task": "water", "label": "水を入れる" },
+          { "task": "beans", "label": "豆を足す" },
+          { "task": "grounds", "label": "カスをすてる" }
+        ]
+      },
+      {
+        "text": "パネルのランプは？",
+        "choices": [
+          {
+            "label": "どこか光っている",
+            "image": "images/coffee/panel-on-s.svg",
+            "to": 5,
+            "note": "電源はもう入っている",
+            "act": "→ 押さずに 次へ"
+          },
+          {
+            "label": "全部まっくら",
+            "image": "images/coffee/panel-off-s.svg",
+            "to": 2,
+            "note": "電源が切れている",
+            "act": "→ 電源を入れる"
+          }
+        ]
+      },
+      {
+        "pic": { "image": "images/coffee/rinse-1-place.svg" },
+        "text": "出口の下に、すすぎ用のカップを置く。",
+        "tip": "電源を入れるとお湯が出る。トレイに落とさず、このカップで受ける。"
+      },
+      {
+        "pic": { "zoom": "panel", "parts": ["power"] },
+        "text": "左上の電源ボタンを押す。",
+        "tip": "お湯が出て、すすぎ用のカップに入る。故障じゃない。"
+      },
+      {
+        "pic": { "zoom": "panel", "parts": ["templamp"] },
+        "text": "電源ボタンの右の、小さいランプのチカチカが止まるまで待つ。",
+        "tip": "チカチカ中は温め中。ボタンを押しても動かない。待つだけ。"
+      },
+      {
+        "pic": { "image": "images/coffee/rinse-2-dump.svg" },
+        "text": "すすぎ用のカップを出して、お湯を流しにすてる。",
+        "tip": "カップはそばに置いておく。最後にまた出口の下に戻す。"
+      }
+    ],
+    "end": [
+      {
+        "pic": { "image": "images/coffee/rinse-3-back.svg" },
+        "text": "コーヒーを取ったら、すすぎ用のカップを出口の下に戻す。",
+        "tip": "電源が切れるときにもお湯が出ることがある。それを受けるため。電源は切らなくていい（自動で切れる）。"
+      }
+    ]
+  },
+  "drinks": [
+    {
+      "id": "americano",
+      "name": "アメリカーノ",
+      "icon": "☕",
+      "desc": "お湯100mL ＋ ①",
+      "vars": {
+        "liquid": "お湯",
+        "pre": "water",
+        "done": "done",
+        "liquidTip": "100mLは、ふつうの湯のみ8分目くらい。一度はかって、カップのどこまでか覚えておくと楽。"
+      },
+      "prep": [{"pic": {"cups": "empty", "all": true}, "text": "カップを{n}つ出す。", "tip": "大きめのマグカップを使う。"}],
+      "units": [
+        {
+          "size": 1,
+          "frames": [
+            { "pic": { "cups": "{pre}" }, "text": "{cup}に、{liquid}を100mL入れる。", "tip": "{liquidTip}" },
+            {
+              "pic": { "zoom": "spout", "parts": ["spout"] },
+              "text": "そのカップを、コーヒーの出口の真下に置く。",
+              "tip": "出口の口は2つ。その真ん中の下に。出口は上下に動かせるので、カップに近づけるとはねない。"
+            },
+            {
+              "pic": { "zoom": "panel", "marks": [1] },
+              "text": "左のまん中の ① を1回押す。",
+              "tip": "② は押さない！ ② は2杯ぶん出る。押しまちがえたら、同じボタンをもう一度押すと止まる。"
+            },
+            { "pic": { "cups": "{done}" }, "text": "止まるまで待つ。", "tip": "自動で止まる（30mL）。ポタポタが終わってからカップを取る。" }
+          ],
+          "again": [
+            {
+              "pic": { "cups": "{pre}" },
+              "text": "{cup}に{liquid}100mL → 出口の下に置く。",
+              "tip": "できたカップは、どかしてから置く。"
+            },
+            { "pic": { "zoom": "panel", "marks": [1] }, "text": "また ① を1回押す。止まるまで待つ。", "tip": "さっきと同じ。" }
+          ]
+        }
+      ],
+      "finish": [{"pic": {"cups": "{done}", "all": true}, "text": "{n}杯できあがり！", "tip": "上の灰色の帯にマークが光ったら「ランプがついた」を見る。"}]
+    },
+    {
+      "id": "japone",
+      "name": "ジャポーネ",
+      "icon": "☕",
+      "desc": "1杯 約120mL（③ ④）",
+      "vars": { "done": "done" },
+      "prep": [{"pic": {"cups": "empty", "all": true}, "text": "大きめのカップを{n}つ出す。", "tip": "1杯 約120mL。小さいカップだとあふれる。"}],
+      "units": [
+        {
+          "size": 2,
+          "frames": [
+            {
+              "pic": { "zoom": "spout", "parts": ["spout"] },
+              "text": "カップを2つ、出口の下に左右に並べる。",
+              "tip": "出口の口は2つ。それぞれの下に1つずつ。"
+            },
+            {
+              "pic": { "zoom": "panel", "marks": [4] },
+              "text": "右下の ④ を1回押す。",
+              "tip": "長押ししない。押すのは1回だけ。③ は1杯ぶん。"
+            },
+            {
+              "pic": { "cups": "{done}" },
+              "text": "ガリガリ → 出る → 止まる → またガリガリ → 出る。音が止まるまで待つ。",
+              "tip": "2杯目は自動で始まる。途中で止まったように見えても、待つ。"
+            }
+          ],
+          "again": [
+            { "pic": { "cups": "empty" }, "text": "できたカップをどかして、次の2つを並べる。また ④ を1回。", "tip": "左右に1つずつ。" },
+            { "pic": { "cups": "{done}" }, "text": "音が止まるまで待つ。", "tip": "さっきと同じ。" }
+          ]
+        },
+        {
+          "size": 1,
+          "frames": [
+            {
+              "pic": { "zoom": "spout", "parts": ["spout"] },
+              "text": "{prev}{cup}を、出口の真下に置く。",
+              "tip": "出口の口は2つ。その真ん中の下に。"
+            },
+            {
+              "pic": { "zoom": "panel", "marks": [3] },
+              "text": "右のまん中の ③ を1回押す。",
+              "tip": "④ は2杯ぶん。まちがえやすいので注意。"
+            },
+            { "pic": { "cups": "{done}" }, "text": "音が止まるまで待つ。", "tip": "途中で止まったように見えても、音が止まるまで待つ。" }
+          ]
+        }
+      ],
+      "finish": [{"pic": {"cups": "{done}", "all": true}, "text": "{n}杯できあがり！", "tip": "上の灰色の帯にマークが光ったら「ランプがついた」を見る。"}]
+    },
+    {
+      "id": "milkcoffee",
+      "name": "ミルクコーヒー",
+      "icon": "🥛",
+      "desc": "牛乳100mL ＋ ①",
+      "base": "americano",
+      "vars": {
+        "liquid": "牛乳",
+        "pre": "milk",
+        "done": "latte",
+        "liquidTip": "冷たい牛乳だとぬるくなる。温かいのがよければ、先にカップごとレンジで温める（600Wで1分くらい）。"
+      }
+    },
+    {
+      "id": "cafeaulait",
+      "name": "カフェオレ",
+      "icon": "🥛",
+      "desc": "ジャポーネ ＋ 牛乳",
+      "base": "japone",
+      "finish": [
+        {
+          "pic": { "image": "images/coffee/milk-pour.svg" },
+          "text": "{each}牛乳を少しそそぐ。",
+          "tip": "50mLくらい（カップのふちから2cmくらいまで）。冷たいままでいい。"
+        },
+        {
+          "pic": { "cups": "latte", "all": true },
+          "text": "{n}杯できあがり！",
+          "tip": "上の灰色の帯にマークが光ったら「ランプがついた」を見る。"
+        }
+      ]
+    }
   ]
 }
