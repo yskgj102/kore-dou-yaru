@@ -136,6 +136,23 @@
     return bodyPicture(a, pic);
   }
 
+  // ---------- 何がどれだけ入るか（mix）をコップの絵で ----------
+  // どの飲みものも同じ大きさ（180mL）のコップでかくので、ならべると量の多い少ないがくらべられる
+  const MIX_CAP = 180;
+  function mixGlass(mix, w = 26, h = 34) {
+    const top = 1.5, bot = h - 1.5, inset = w * 0.16, H = bot - top;
+    const xl = (y) => (inset * (y - top)) / H;
+    const pt = (x, y) => `${x.toFixed(1)},${y.toFixed(1)}`;
+    let y = bot, layers = '';
+    (mix || []).forEach((m) => {
+      const y0 = Math.max(top, y - (m.ml / MIX_CAP) * H);
+      layers += `<polygon points="${pt(xl(y0), y0)} ${pt(w - xl(y0), y0)} ${pt(w - xl(y), y)} ${pt(xl(y), y)}" fill="${esc(m.c)}"/>`;
+      y = y0;
+    });
+    const outline = `${pt(0, top)} ${pt(w, top)} ${pt(w - inset, bot)} ${pt(inset, bot)}`;
+    return `<svg class="glass" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polygon points="${outline}" fill="rgba(255,255,255,.35)"/>${layers}<polygon points="${outline}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  }
+
   // ---------- ① ホーム ----------
   function renderHome() {
     sessionStorage.removeItem('ret');
@@ -175,7 +192,7 @@
       ? `<a class="task mini" href="#/a/${esc(a.id)}/${esc(t.id)}/0"><span class="tkicon">${esc(t.icon || '▶')}</span><span>${esc(t.short || t.title)}</span></a>`
       : `<a class="task" href="#/a/${esc(a.id)}/${esc(t.id)}/0"><span class="tkicon">${esc(t.icon || '▶')}</span><span>${esc(t.title)}</span></a>`;
     const drinks = (a.drinks || []).length
-      ? `<h2>${esc((a.make && a.make.title) || 'のむ')}</h2><nav class="drinks">${a.drinks.map((d) => `<a class="drink" href="#/a/${esc(a.id)}/make/${esc(d.id)}"><span class="tkicon">${esc(d.icon || '☕')}</span><span class="dtext"><b>${esc(d.name)}</b>${d.desc ? `<small>${rich(d.desc)}</small>` : ''}</span></a>`).join('')}</nav>`
+      ? `<h2>${esc((a.make && a.make.title) || 'のむ')}</h2><nav class="drinks">${a.drinks.map((d) => `<a class="drink" href="#/a/${esc(a.id)}/make/${esc(d.id)}">${d.mix ? mixGlass(d.mix) : `<span class="tkicon">${esc(d.icon || '☕')}</span>`}<span class="dtext"><b>${esc(d.name)}</b>${d.desc ? `<small>${rich(d.desc)}</small>` : ''}</span></a>`).join('')}</nav>`
       : '';
     const tasks = groups.map((g) => {
       const list = (a.tasks || []).filter((t) => (g.id === null ? true : t.group === g.id));
@@ -279,9 +296,10 @@
     const counts = (a.make && a.make.counts) || [1, 2, 3, 4];
     app.innerHTML = `<section class="screen count" style="--c:${esc(a.color || '#888')}">
       ${header(d.name, `#/a/${a.id}`, d.icon)}
-      ${d.desc ? `<p class="ddesc">${rich(d.desc)}</p>` : ''}
+      ${d.mix ? `<div class="mixrow">${mixGlass(d.mix, 62, 82)}<div><p class="feel">${rich(d.feel || '')}</p><ul class="mixlist">${[...d.mix].reverse().map((m) => `<li><i style="background:${esc(m.c)}"></i>${rich(m.what)} ${m.ml}mL</li>`).join('')}</ul></div></div>`
+        : d.desc ? `<p class="ddesc">${rich(d.desc)}</p>` : ''}
       <p class="lead">何杯つくる？</p>
-      <nav class="counts">${counts.map((c) => `<a class="cnt" href="#/a/${esc(a.id)}/make/${esc(d.id)}/${c}/0"><b>${c}杯</b><span>${esc(d.icon || '☕').repeat(c)}</span></a>`).join('')}</nav>
+      <nav class="counts">${counts.map((c) => `<a class="cnt" href="#/a/${esc(a.id)}/make/${esc(d.id)}/${c}/0"><b>${c}杯</b><span>${d.mix ? mixGlass(d.mix, 22, 29).repeat(c) : esc(d.icon || '☕').repeat(c)}</span></a>`).join('')}</nav>
     </section>`;
   }
 

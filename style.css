@@ -138,6 +138,7 @@ h2 { font-size: 17px; margin: 8px 0 5px; color: var(--sub); flex: none; }
 }
 .drink:active { filter: brightness(.9); }
 .drink .tkicon { font-size: 22px; letter-spacing: 0; }
+.drink .glass { flex: none; color: #fff; }
 .dtext b { display: block; font-size: 17px; }
 .dtext small { display: block; font-size: 13px; font-weight: 700; opacity: .92; margin-top: 2px; }
 .dtext .num { width: 20px; height: 20px; font-size: 13px; background: #fff; color: var(--c); }
@@ -152,6 +153,14 @@ h2 { font-size: 17px; margin: 8px 0 5px; color: var(--sub); flex: none; }
 .cnt:active { filter: brightness(.9); }
 .cnt b { font-size: 34px; line-height: 1; }
 .cnt span { font-size: 22px; letter-spacing: -2px; line-height: 1.1; text-align: center; }
+.cnt .glass { color: #fff; margin: 0 2px; }
+
+/* 何杯？の画面の、何がどれだけ入るか */
+.mixrow { flex: none; display: flex; align-items: center; gap: 14px; margin: 8px 0 2px; padding: 8px 12px; background: #fff; border-radius: 14px; border: 2px solid #e4ddd2; }
+.mixrow .glass { flex: none; color: #6b5a48; }
+.feel { margin: 0 0 6px; font-size: 18px; font-weight: 800; line-height: 1.35; color: var(--c); }
+.mixlist { list-style: none; margin: 0; padding: 0; font-size: 16px; font-weight: 700; line-height: 1.6; }
+.mixlist i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid #0003; margin-right: 6px; vertical-align: -2px; }
 
 /* 長い手順の進み具合 */
 .prog { flex: none; height: 10px; border-radius: 5px; background: #e4ddd2; margin: 2px 0 10px; overflow: hidden; }
