@@ -42,7 +42,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ① ホーム */
 .lead { font-size: 20px; margin: 4px 0 14px; color: var(--sub); }
-.tiles { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 12px; min-height: 0; }
+.tiles { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: clamp(110px, 25dvh, 200px); align-content: start; gap: 12px; min-height: 0; }
 .tile {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   background: #fff; border: 3px solid var(--c); border-radius: 22px; padding: 6px;
@@ -101,7 +101,7 @@ a { color: inherit; text-decoration: none; }
 .legend b { display: block; font-size: 17px; line-height: 1.2; }
 .legend small { display: block; font-size: 13px; color: var(--sub); line-height: 1.25; }
 .settings {
-  list-style: none; margin: 0; padding: 6px 10px; flex: none;
+  list-style: none; margin: 8px 0 0; padding: 6px 10px; flex: none;
   background: #fff; border-radius: 12px; border: 2px dashed var(--c); font-size: 15px; line-height: 1.5;
 }
 h2 { font-size: 18px; margin: 10px 0 6px; color: var(--sub); flex: none; }
@@ -154,6 +154,7 @@ h2 { font-size: 18px; margin: 10px 0 6px; color: var(--sub); flex: none; }
   .ticon { font-size: 40px; }
   .task { min-height: 50px; font-size: 16px; }
   .legend { gap: 4px; }
+  .legend small { display: none; }
   .legend b { font-size: 16px; }
   .settings { font-size: 15px; padding: 6px 10px; }
 }

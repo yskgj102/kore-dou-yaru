@@ -157,9 +157,9 @@
         ${bodyPicture(a, {})}
         <div class="side">
           <ul class="legend">${legend}</ul>
-          ${settings ? `<ul class="settings">${settings}</ul>` : ''}
         </div>
       </div>
+      ${settings ? `<ul class="settings">${settings}</ul>` : ''}
       <h2>やりたいこと</h2>
       <nav class="tasks">${tasks}</nav>
     </section>`;
