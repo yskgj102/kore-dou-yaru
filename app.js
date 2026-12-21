@@ -317,7 +317,7 @@
       const list = used[u.size] && u.again ? u.again : u.frames;
       used[u.size] = true;
       const cup = u.size > 1 ? `カップ${u.size}つ` : n === 1 ? 'カップ' : `${k + 1}つめのカップ`;
-      add(list, { k, size: u.size, vars: { cup, prev: k > 0 ? 'できたカップをどかして、' : '' } });
+      add(list, { k, size: u.size, vars: { cup, prev: k > 0 ? 'できたカップを手前に出して、' : '' } });
       k += u.size;
     }
     add(d.finish);
