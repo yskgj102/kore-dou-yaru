@@ -144,6 +144,18 @@ h2 { font-size: 17px; margin: 8px 0 5px; color: var(--sub); flex: none; }
 .pager .next { background: var(--c); color: #fff; }
 .pager .next.done { background: #2e9d4f; }
 
+/* ほかの手順へ飛ぶボタン */
+.jump { flex: none; display: block; text-align: center; margin: -2px 0 10px; padding: 10px; border-radius: 12px; border: 2px solid var(--c); background: #fff; font-size: 18px; font-weight: 800; color: var(--c); }
+
+/* 「どれ？」とえらぶコマ */
+.choices { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; padding-bottom: 4px; }
+.choice {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 4px 6px;
+  background: #fff; border: 2px solid var(--c); border-radius: 14px; font-size: 16px; font-weight: 800; text-align: center; line-height: 1.25;
+}
+.choice:active { filter: brightness(.92); }
+.choice img { width: 100%; height: auto; display: block; border-radius: 10px; }
+
 /* じゅんび中・エラー */
 .empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 22px; line-height: 1.6; }
 .empty .big { font-size: 80px; margin: 0; }

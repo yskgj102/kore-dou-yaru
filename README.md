@@ -48,7 +48,14 @@
 - `{ "zoom": "panel", "marks": [1], "parts": ["spout"] }` … 本体の絵（拡大）で、その番号・部品を光らせる
 - `{ "cups": ["done", "water", "empty"], "now": 1 }` … カップの絵（`empty` から／`water` お湯／`done` できあがり）
 - `{ "emoji": "🚰" }` … 絵文字を大きく
-- `{ "image": "images/coffee/water-2-fill.svg" }` … 場面の絵や写真（水を入れる・豆を足す などは `images/coffee/` に置いてある）
+- `{ "image": "images/coffee/water-2-fill.svg" }` … 場面の絵や写真（水・豆・トレイ・ランプの絵は `images/coffee/` にある。デロンギの取扱説明書 JP-5713245071 の図の位置関係に合わせて描いた）
+
+コマには、ほかに次の項目も書けます。
+
+- `"choices": [{ "label": "水がチカチカ", "image": "images/coffee/lamp-water-blink.svg", "to": 1 }, …]` … 「どれ？」とえらぶコマ。押すと `to` 番目のコマへ（0から数える）
+- `"end": true` … このコマで「おわり」にする
+- `"back": 0` … 「◀ えらぶ」で戻るコマ
+- `"link": { "task": "water", "label": "水を入れる を見る" }` … ほかの手順へ飛ぶボタン
 
 ### 写真に差しかえて番号の位置を合わせる
 

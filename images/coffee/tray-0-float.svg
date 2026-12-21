@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" width="320" height="260">
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e8590c"/></marker>
+  <linearGradient id="silver" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d7dadf"/><stop offset="1" stop-color="#9aa0a6"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#fff6c2" stop-opacity=".95"/><stop offset=".6" stop-color="#ffd24a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="320" height="260" rx="16" fill="#fff"/>
+<rect x="14" y="10" width="292" height="90" rx="12" fill="#2a2a2e"/><rect x="24" y="120" width="272" height="90" rx="12" fill="url(#silver)" stroke="#6b6f75" stroke-width="2"/><circle cx="50" cy="146" r="6" fill="#7b8086"/><circle cx="86" cy="146" r="6" fill="#7b8086"/><circle cx="122" cy="146" r="6" fill="#7b8086"/><circle cx="198" cy="146" r="6" fill="#7b8086"/><circle cx="234" cy="146" r="6" fill="#7b8086"/><circle cx="270" cy="146" r="6" fill="#7b8086"/><rect x="148" y="104" width="24" height="44" rx="10" fill="#f4f4f4" stroke="#6b6f75" stroke-width="2"/><path d="M110 150 L110 108" fill="none" stroke="#e8590c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/><rect x="47" y="223" width="226" height="29" rx="8" fill="#e8590c"/><text x="160" y="245" text-anchor="middle" font-size="15" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-weight="700" fill="#fff">浮きが出てきたら、水をすてる</text><text x="160" y="186" text-anchor="middle" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-weight="700" fill="#333">トレイ（受け皿）</text>
+</svg>

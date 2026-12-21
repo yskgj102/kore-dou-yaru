@@ -196,24 +196,36 @@
     const frames = t.frames || [];
     const i = Math.max(0, Math.min(frames.length - 1, idx | 0));
     const f = frames[i] || { text: '' };
-    const last = i === frames.length - 1;
     const base = `#/a/${a.id}/${t.id}/`;
-    const dots = frames.map((_, k) => `<i class="${k < i ? 'past' : k === i ? 'cur' : ''}"></i>`).join('');
+    // choices があるコマ＝「どれ？」とえらぶ目次。目次のある手順は、点（何コマめ）を出さない
+    const hasMenu = frames.some((fr) => fr.choices);
+    const isEnd = i === frames.length - 1 || f.end;
+    const prevIdx = f.back != null ? f.back : i > 0 ? i - 1 : null;
+    const prevLabel = f.back != null ? '◀ えらぶ' : '◀ まえ';
+    const dots = hasMenu ? '' : frames.map((_, k) => `<i class="${k < i ? 'past' : k === i ? 'cur' : ''}"></i>`).join('');
+    const choices = f.choices
+      ? `<nav class="choices">${f.choices.map((c) => `<a class="choice" href="${base}${c.to}">${c.image ? `<img src="${esc(c.image)}" alt="">` : ''}<span>${rich(c.label)}</span></a>`).join('')}</nav>`
+      : '';
+    const pager = f.choices
+      ? ''
+      : `<nav class="pager">
+        ${prevIdx != null ? `<a class="prev" href="${base}${prevIdx}">${prevLabel}</a>` : `<span class="prev off"></span>`}
+        ${isEnd ? `<a class="next done" href="#/a/${a.id}">おわり</a>` : `<a class="next" href="${base}${i + 1}">つぎ ▶</a>`}
+      </nav>`;
 
     app.innerHTML = `<section class="screen frame" style="--c:${esc(a.color || '#888')}">
       ${header(t.title, `#/a/${a.id}`, a.icon)}
-      <div class="dots" aria-label="${frames.length}コマのうち ${i + 1}コマめ">${dots}</div>
-      ${framePicture(a, f.pic)}
+      ${dots ? `<div class="dots" aria-label="${frames.length}コマのうち ${i + 1}コマめ">${dots}</div>` : ''}
+      ${f.choices && !f.pic ? '' : framePicture(a, f.pic)}
       <p class="say">${rich(f.text)}</p>
       ${f.tip ? `<div class="tip"><b>ここで迷う</b><span>${rich(f.tip)}</span></div>` : ''}
-      <nav class="pager">
-        ${i > 0 ? `<a class="prev" href="${base}${i - 1}">◀ まえ</a>` : `<span class="prev off"></span>`}
-        ${last ? `<a class="next done" href="#/a/${a.id}">おわり</a>` : `<a class="next" href="${base}${i + 1}">つぎ ▶</a>`}
-      </nav>
+      ${f.link ? `<a class="jump" href="#/a/${esc(a.id)}/${esc(f.link.task)}/0">▶ ${esc(f.link.label)}</a>` : ''}
+      ${choices}
+      ${pager}
     </section>`;
 
     // コマ送りは履歴に積まない（もどるボタンで家電ページへ一発でもどれるように）
-    app.querySelectorAll('.pager a').forEach((el) => {
+    app.querySelectorAll('.pager a, .choice').forEach((el) => {
       el.addEventListener('click', (e) => { e.preventDefault(); go(el.getAttribute('href'), true); });
     });
     // 左右にスワイプでもめくれる
@@ -225,8 +237,8 @@
       const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
       sx = null;
       if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      if (dx < 0 && !last) go(base + (i + 1), true);
-      if (dx > 0 && i > 0) go(base + (i - 1), true);
+      if (dx < 0 && !isEnd && !f.choices) go(base + (i + 1), true);
+      if (dx > 0 && prevIdx != null) go(base + prevIdx, true);
     });
   }
 
