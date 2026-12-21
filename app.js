@@ -1,6 +1,7 @@
 /* これどうやるの — 家の家電の使い方ボード
  * 画面：#/（ホーム） → #/a/<家電id>（家電ページ） → #/a/<家電id>/<やりたいことid>/<コマ>（コマ送り）
  * 家電を増やすときは data/<id>.json を作って、data/list.json に id を足すだけ。
+ * 家族にしらせる：#/fb?p=<画面>（書く）→ iPhone の共有で LINE などへ → #/fb/v?…（受け取った人が見る）
  */
 (() => {
   'use strict';
@@ -152,6 +153,7 @@
       ${header(DATA.list.title || 'これどうやるの')}
       <p class="lead">使いたいものを おしてください</p>
       <nav class="tiles">${buttons}</nav>
+      <a class="homefb" href="${fbLink('/')}"><span>💬</span><span><b>家族にしらせる</b><small>こまった・ほしいもの など</small></span></a>
     </section>`;
   }
 
@@ -241,6 +243,8 @@
         ${header(ad.title || '管理者メニュー', `#/a/${a.id}`, '🔧')}
         ${ad.lead ? `<p class="doclead">${rich(ad.lead)}</p>` : ''}
         ${list}
+        <h2>家族からのしらせ</h2>
+        <nav class="admlist"><a class="adm" href="#/fb/how?from=${encodeURIComponent(`/a/${a.id}/admin`)}"><span class="tkicon">💬</span><span><b>しらせ（フィードバック）のしくみ</b><small>親が「送る」→ LINE などで届く → 開いて「直すメモ」に</small></span></a></nav>
       </section>`;
       return;
     }
@@ -322,7 +326,7 @@
   }
 
   // ---------- ③ やりたいこと（コマ送り） ----------
-  function renderTask(a, t, idx) {
+  function renderTask(a, t, idx, key) {
     const frames = t.frames || [];
     const i = Math.max(0, Math.min(frames.length - 1, idx | 0));
     const f = frames[i] || { text: '' };
@@ -332,8 +336,8 @@
     const isEnd = i === frames.length - 1 || f.end;
     const prevIdx = f.back != null ? f.back : i > 0 ? i - 1 : null;
     const prevLabel = f.back != null ? '◀ えらぶ' : '◀ まえ';
-    const dots = hasMenu || frames.length > 14 ? '' : frames.map((_, k) => `<i class="${k < i ? 'past' : k === i ? 'cur' : ''}"></i>`).join('');
-    const bar = !hasMenu && frames.length > 14 ? `<div class="prog" aria-label="${frames.length}コマのうち ${i + 1}コマめ"><i style="width:${(((i + 1) / frames.length) * 100).toFixed(1)}%"></i></div>` : '';
+    const dots = hasMenu || frames.length > 10 ? '' : frames.map((_, k) => `<i class="${k < i ? 'past' : k === i ? 'cur' : ''}"></i>`).join('');
+    const bar = !hasMenu && frames.length > 10 ? `<div class="prog" aria-label="${frames.length}コマのうち ${i + 1}コマめ"><i style="width:${(((i + 1) / frames.length) * 100).toFixed(1)}%"></i></div>` : '';
     let ret = null;
     try { ret = JSON.parse(sessionStorage.getItem('ret') || 'null'); } catch (e) { ret = null; }
     if (ret && ret.hash.startsWith(base)) ret = null;
@@ -347,6 +351,12 @@
       : '';
     const prevBtn = prevIdx != null ? `<a class="prev" href="${base}${prevIdx}">${prevLabel}</a>` : `<span class="prev off"></span>`;
     const endBtn = ret ? `<a class="next done back2" href="${esc(ret.hash)}">つづきにもどる</a>` : `<a class="next done" href="#/a/${a.id}">おわり</a>`;
+    // 手順を最後まで見たとき、たまに（1・3・10・30回め）「どうだった？」と聞く
+    const here = location.hash.replace(/^#/, '') || '/';
+    const kOk = fbKinds().find((k) => k.id === 'ok'), kHelp = fbKinds().find((k) => k.id === 'help');
+    const ask = isEnd && !ret && !f.choices && kOk && kHelp && fbAsk(key || `${a.id}/${t.id}`)
+      ? `<div class="ask"><span>どうだった？</span><a href="${fbLink(here, 'ok')}">${esc(kOk.icon)} できた</a><a href="${fbLink(here, 'help')}">${esc(kHelp.icon)} こまった</a></div>`
+      : '';
     const pager = f.choices
       ? (prevIdx != null ? `<nav class="pager">${prevBtn}<span></span></nav>` : '')
       : `<nav class="pager">
@@ -356,12 +366,13 @@
 
     app.innerHTML = `<section class="screen frame" style="--c:${esc(a.color || '#888')}">
       ${header(t.title, `#/a/${a.id}`, a.icon)}
-      ${dots ? `<div class="dots" aria-label="${frames.length}コマのうち ${i + 1}コマめ">${dots}</div>` : bar}
+      <div class="toprow">${dots ? `<div class="dots" aria-label="${frames.length}コマのうち ${i + 1}コマめ">${dots}</div>` : bar || '<span class="grow"></span>'}<a class="fbpill" href="${fbLink(here)}">💬 しらせる</a></div>
       ${f.choices && !f.pic ? '' : framePicture(a, f.pic)}
       <p class="say">${rich(f.text)}</p>
       ${f.tip ? `<div class="tip"><b>ここで迷う</b><span>${rich(f.tip)}</span></div>` : ''}
       ${jumps}
       ${choices}
+      ${ask}
       ${pager}
     </section>`;
 
@@ -391,22 +402,249 @@
     });
   }
 
+  // ---------- 家族にしらせる（フィードバック） ----------
+  // 静的なサイトなので、送るのは iPhone の「共有」（LINE・メッセージ・メール）にまかせる。
+  // 送る文の最後に、中身を入れた URL（#/fb/v?…）をつける。受け取った家族がそれを開くと、
+  // どの画面のことか・ひとことが見えて、そのまま GitHub の Issue（直すメモ）にできる。
+  // サイトには電話番号や送り先を書かない（公開リポジトリのため）。
+  const FB_KINDS = [
+    { id: 'help', icon: '😵', label: 'わからない・こまった' },
+    { id: 'wrong', icon: '✏️', label: '説明や絵がちがう' },
+    { id: 'ok', icon: '🙆', label: 'うまくできた' },
+    { id: 'wish', icon: '💡', label: 'そのほか・おねがい' },
+  ];
+  const fbConf = () => (DATA.list && DATA.list.feedback) || {};
+  const fbKinds = () => fbConf().kinds || FB_KINDS;
+  const siteURL = () => location.origin + location.pathname;
+  const fbLink = (path, kind) => `#/fb?p=${encodeURIComponent(path || '/')}${kind ? `&k=${encodeURIComponent(kind)}` : ''}`;
+
+  // その手順を最後まで見た回数をこの iPhone におぼえて、1・3・10・30回めだけ聞く。送ったらもう聞かない
+  function fbAsk(key) {
+    const name = 'fbask:' + key;
+    let st = {};
+    try { st = JSON.parse(localStorage.getItem(name) || '{}') || {}; } catch (e) { st = {}; }
+    if (st.sent) return false;
+    const now = Date.now();
+    if (!st.last || now - st.last > 30 * 60 * 1000) {
+      st.n = (st.n || 0) + 1;
+      st.show = [1, 3, 10, 30].includes(st.n);
+    }
+    st.last = now;
+    try { localStorage.setItem(name, JSON.stringify(st)); } catch (e) { /* 保存できなくても動く */ }
+    return !!st.show;
+  }
+  function fbMarkSent(key) {
+    if (!key) return;
+    try {
+      const st = JSON.parse(localStorage.getItem('fbask:' + key) || '{}') || {};
+      st.sent = true;
+      localStorage.setItem('fbask:' + key, JSON.stringify(st));
+    } catch (e) { /* なにもしない */ }
+  }
+
+  // 道すじから「どこの話か」を作る
+  function whereOf(path) {
+    const r = resolve(path);
+    if (r.kind === 'task') {
+      const n = (r.t.frames || []).length;
+      const i = Math.max(0, Math.min(n - 1, r.i));
+      const f = r.t.frames[i] || {};
+      return { r, f, i, label: `${r.a.name} ＞ ${r.t.title} ＞ ${i + 1}コマめ（全${n}コマ）`, text: f.text || '' };
+    }
+    if (r.kind === 'count') return { r, label: `${r.a.name} ＞ ${r.d.name}（何杯つくる？）`, text: '' };
+    if (r.kind === 'admin') {
+      const tp = r.topic && ((r.a.admin || {}).topics || []).find((x) => x.id === r.topic);
+      return { r, label: `${r.a.name} ＞ 管理者メニュー${tp ? ' ＞ ' + tp.title : ''}`, text: '' };
+    }
+    if (r.kind === 'appliance') return { r, label: r.a.name, text: '' };
+    return { r, label: 'ホーム（ぜんたいのこと）', text: '' };
+  }
+
+  const stamp = (d) => [d.getFullYear(), d.getMonth() + 1, d.getDate(), d.getHours(), d.getMinutes()].map((v, k) => String(v).padStart(k ? 2 : 4, '0')).join('');
+  const unstamp = (t) => (/^\d{12}$/.test(t || '') ? `${t.slice(0, 4)}年${+t.slice(4, 6)}月${+t.slice(6, 8)}日 ${t.slice(8, 10)}:${t.slice(10, 12)}` : '');
+
+  function fbMessage(path, w, k, memo) {
+    const q = new URLSearchParams({ p: path });
+    if (k) q.set('k', k.id);
+    if (memo) q.set('m', memo);
+    q.set('t', stamp(new Date()));
+    return [
+      `【${(DATA.list && DATA.list.title) || 'これどうやるの'}】${k ? `${k.icon} ${k.label}` : '💬 しらせ'}`,
+      `場所：${w.label}`,
+      w.text ? `（${w.text}）` : '',
+      memo ? `ひとこと：${memo}` : '',
+      `くわしく：${siteURL()}#/fb/v?${q}`,
+    ].filter(Boolean).join('\n');
+  }
+
+  function renderFb(sub, q) {
+    if (sub === 'v') return renderFbView(q);
+    if (sub === 'how') return renderFbHow(q);
+    return renderFbNew(q);
+  }
+
+  // 親が書いて送る画面（スマホ1画面）
+  function renderFbNew(q) {
+    const path = q.get('p') || '/';
+    const w = whereOf(path);
+    const kinds = fbKinds();
+    let kind = kinds.some((k) => k.id === q.get('k')) ? q.get('k') : '';
+    const color = (w.r.a && w.r.a.color) || '#8a5a32';
+    app.innerHTML = `<section class="screen fb" style="--c:${esc(color)}">
+      ${header('家族にしらせる', '#' + path, '💬')}
+      <div class="where"><b>${esc(w.label)}</b>${w.text ? `<span>${rich(w.text)}</span>` : ''}</div>
+      <p class="fbq">なにを しらせる？</p>
+      <nav class="kinds">${kinds.map((k) => `<button type="button" class="kind ${k.id === kind ? 'on' : ''}" data-k="${esc(k.id)}" aria-pressed="${k.id === kind}"><span>${esc(k.icon)}</span><b>${esc(k.label).replace(/・/g, '・<wbr>')}</b></button>`).join('')}</nav>
+      <textarea class="memo" rows="2" placeholder="ひとこと（書かなくてOK）"></textarea>
+      <div class="fbalt" hidden></div>
+      <button type="button" class="sendfb">送る ▶</button>
+      <p class="fbnote">つぎの画面で LINE などをえらんで、家族に送ってください</p>
+    </section>`;
+    app.querySelectorAll('.kind').forEach((el) => el.addEventListener('click', () => {
+      kind = el.dataset.k;
+      app.querySelectorAll('.kind').forEach((b) => { b.classList.toggle('on', b === el); b.setAttribute('aria-pressed', String(b === el)); });
+    }));
+    const done = () => {
+      fbMarkSent(w.r.key);
+      app.innerHTML = `<section class="screen fb" style="--c:${esc(color)}">
+        ${header('家族にしらせる', '#' + path, '💬')}
+        <div class="empty"><p class="big">🙆</p><p>送りました。<br>ありがとう！</p></div>
+        <a class="sendfb back3" href="#${esc(path)}">もとの画面にもどる</a>
+      </section>`;
+    };
+    app.querySelector('.sendfb').addEventListener('click', async () => {
+      const k = kinds.find((x) => x.id === kind);
+      const msg = fbMessage(path, w, k, app.querySelector('.memo').value.trim());
+      if (navigator.share) {
+        try { await navigator.share({ text: msg }); done(); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+      }
+      // 共有が使えないとき（パソコンなど）：LINE・メール・コピーをならべる
+      const alt = app.querySelector('.fbalt');
+      alt.hidden = false;
+      alt.innerHTML = `<a href="https://line.me/R/share?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">LINEで送る</a><a href="mailto:?subject=${encodeURIComponent('これどうやるの：しらせ')}&body=${encodeURIComponent(msg)}">メールで送る</a><button type="button" class="copyfb">文をコピー</button>`;
+      alt.querySelector('.copyfb').addEventListener('click', async (e) => {
+        try { await navigator.clipboard.writeText(msg); e.target.textContent = 'コピーしました'; } catch (err) { prompt('この文をコピーしてください', msg); }
+      });
+    });
+  }
+
+  // 受け取った家族が見る画面：中身・その画面・直すメモ（GitHub Issue）
+  function renderFbView(q) {
+    const path = q.get('p') || '/';
+    const w = whereOf(path);
+    const k = fbKinds().find((x) => x.id === q.get('k'));
+    const memo = q.get('m') || '';
+    const when = unstamp(q.get('t'));
+    const r = w.r;
+    let preview = '';
+    if (r.kind === 'task') {
+      const f = w.f;
+      preview = `<section class="blk fbprev">
+        <h3>そのときの画面</h3>
+        ${f.choices && !f.pic ? '' : `<div class="docpic">${framePicture(r.a, f.pic)}</div>`}
+        <p class="say">${rich(f.text)}</p>
+        ${f.tip ? `<div class="tip"><b>ここで迷う</b><span>${rich(f.tip)}</span></div>` : ''}
+        ${f.choices ? `<ul class="dl">${f.choices.map((c) => `<li>${rich(c.label)}${c.note ? `（${rich(c.note)}）` : ''}</li>`).join('')}</ul>` : ''}
+      </section>`;
+    }
+    const repo = fbConf().repo;
+    const title = `${k ? k.label : 'しらせ'}：${w.label}`;
+    const body = [
+      `- しらせ：${k ? `${k.icon} ${k.label}` : '（えらばれていない）'}`,
+      `- 場所：${w.label}`,
+      w.text ? `- コマの文：${w.text}` : null,
+      `- ひとこと：${memo || '（なし）'}`,
+      when ? `- 日時：${when}` : null,
+      `- 画面：${siteURL()}#${path}`,
+      '',
+      '家族からのしらせ（これどうやるの の「家族にしらせる」から）',
+    ].filter((x) => x !== null).join('\n');
+    const issue = repo ? `https://github.com/${repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}` : '';
+    app.innerHTML = `<section class="screen doc fbview">
+      ${header('家族からのしらせ', '#/', '💬')}
+      <section class="blk fbcard">
+        <p class="fbkind">${k ? `${esc(k.icon)} ${esc(k.label)}` : '💬 しらせ'}</p>
+        ${when ? `<p class="fbwhen">${esc(when)}</p>` : ''}
+        <ul class="meta"><li><b>場所</b><span>${esc(w.label)}</span></li><li><b>ひとこと</b><span>${memo ? esc(memo) : '（なし）'}</span></li></ul>
+      </section>
+      ${preview}
+      <a class="fbbtn" href="#${esc(path)}">この画面をひらく</a>
+      ${issue ? `<a class="fbbtn gh" href="${esc(issue)}" target="_blank" rel="noopener">直すメモにする（GitHub の Issue）</a>` : ''}
+      <p class="src">直したら Issue を閉じる。しくみの説明は、管理者メニューのいちばん下「しらせ（フィードバック）のしくみ」。</p>
+    </section>`;
+  }
+
+  // しくみの説明（管理者メニューから）
+  function renderFbHow(q) {
+    const from = q.get('from') || '/';
+    const blk = (h, inner) => `<section class="blk"><h3>${h}</h3>${inner}</section>`;
+    const ol = (xs) => `<ol class="steps">${xs.map((x) => `<li>${x}</li>`).join('')}</ol>`;
+    const ul = (xs) => `<ul class="dl">${xs.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+    app.innerHTML = `<section class="screen doc">
+      ${header('しらせ（フィードバック）のしくみ', '#' + from, '💬')}
+      <p class="doclead">このサイトは静的なページなので、サーバーに送る仕組みはありません。そのかわり、iPhone の「共有」で LINE などに送ってもらい、文についている URL に中身をぜんぶ入れておきます。受け取った人がその URL を開くと、どの画面のことかがわかり、そのまま直すメモ（GitHub の Issue）にできます。</p>
+      ${blk('親の画面のどこから送る？', ul([
+        '手順のコマの右上の「💬 しらせる」（どのコマからでも。そのコマのことだと伝わる）',
+        'ホームのいちばん下の「家族にしらせる」（ぜんたいのこと・ほしい家電など）',
+        '手順を最後まで見たとき、たまに出る「どうだった？ 🙆 できた／😵 こまった」。出るのは、その iPhone でその手順を最後まで見た 1・3・10・30回めだけ（30分以内に見直したときは数えない）。一度送ると、その手順ではもう出ない',
+      ]))}
+      ${blk('送り方（親）', ol([
+        'なにをしらせるかを1つ押す（わからない・こまった／説明や絵がちがう／うまくできた／そのほか・おねがい）',
+        'ひとことを書く。書かなくても送れる。キーボードのマイクで話しても書ける',
+        '「送る ▶」を押す → iPhone の共有の画面が出る',
+        'LINE を押して、家族のトークをえらんで送る（メッセージやメールでもよい）',
+        '「送りました」が出たら「もとの画面にもどる」',
+      ]))}
+      ${blk('はじめに一度やっておくこと', ol([
+        '親の iPhone で、このサイトをホーム画面に入れてあることをたしかめる',
+        'いっしょに「ためしに送る」をやって、LINE の家族のトークをえらぶ練習をする。何度か送ると、共有の画面の上の段にそのトークが出るようになり、えらびやすくなる',
+      ]) + `<a class="fbbtn" href="${fbLink('/')}">ためしに送る画面をひらく</a>`)}
+      ${blk('届いた文', `<p>こんな文が届く。いちばん下の URL を開くと「家族からのしらせ」の画面になる。</p><pre class="fbsample">【これどうやるの】😵 わからない・こまった\n場所：コーヒー ＞ アメリカーノを2杯 ＞ 9コマめ（全16コマ）\n（カップに、お湯を100mL入れる。）\nひとこと：お湯が出てこない\nくわしく：${esc(siteURL())}#/fb/v?p=…</pre>`)}
+      ${blk('受け取ったら（管理者）', ol([
+        'URL を開く。しらせの種類・日時・ひとことと、親が見ていた画面（絵と文）が出る',
+        '「この画面をひらく」で、その手順のそのコマを開ける',
+        '「直すメモにする（GitHub の Issue）」を押すと、中身が入った Issue の下書きができる。GitHub にログインして「Submit」で保存',
+        '直したら Issue を閉じる。Claude に頼むときは Issue の番号を伝えればよい',
+      ]))}
+      ${blk('気をつけること', ul([
+        'サイトには電話番号・メールアドレス・送り先を書いていない（リポジトリが公開のため）。送り先は親が共有の画面でえらぶ',
+        '送る文と URL には、えらんだ種類・ひとこと・画面の場所・日時だけが入る。名前などは入らない',
+        'URL は長くなるが、LINE ではそのまま押せる',
+        'パソコンなど共有が使えないところでは、「LINEで送る」「メールで送る」「文をコピー」が出る',
+        'しらせの種類を変えたいときは data/list.json の feedback.kinds を書きかえる（id の ok と help は「どうだった？」で使う）',
+      ]))}
+      <a class="backadm" href="#${esc(from)}">◀ もどる</a>
+    </section>`;
+  }
+
   // ---------- 画面の切りかえ ----------
-  function route() {
-    const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
-    window.scrollTo(0, 0);
+  // "/a/coffee/water/2" のような道すじを、どの画面か（家電・手順・何コマめ）に読みかえる
+  function resolve(path) {
+    const parts = String(path || '').replace(/^#?\/?/, '').split('?')[0].split('/').filter(Boolean).map(decodeURIComponent);
     if (parts[0] === 'a' && DATA.items[parts[1]]) {
       const a = DATA.items[parts[1]];
-      if (parts[2] === 'admin') return renderAdmin(a, parts[3]);
+      if (parts[2] === 'admin') return { kind: 'admin', a, topic: parts[3] };
       if (parts[2] === 'make') {
         const d = drinkOf(a, parts[3]);
-        if (d && parts[4]) return renderTask(a, buildMake(a, d, Math.max(1, parseInt(parts[4], 10) || 1)), parseInt(parts[5] || '0', 10));
-        if (d) return renderCount(a, d);
+        if (d && parts[4]) return { kind: 'task', a, t: buildMake(a, d, Math.max(1, parseInt(parts[4], 10) || 1)), i: parseInt(parts[5] || '0', 10) || 0, key: `${a.id}/make/${d.id}` };
+        if (d) return { kind: 'count', a, d };
       }
       const t = parts[2] && (a.tasks || []).find((x) => x.id === parts[2]);
-      if (t) return renderTask(a, t, parseInt(parts[3] || '0', 10));
-      return renderAppliance(a);
+      if (t) return { kind: 'task', a, t, i: parseInt(parts[3] || '0', 10) || 0, key: `${a.id}/${t.id}` };
+      return { kind: 'appliance', a };
     }
+    return { kind: 'home' };
+  }
+
+  function route() {
+    window.scrollTo(0, 0);
+    const [path, query] = location.hash.replace(/^#/, '').split('?');
+    if (/^\/?fb(\/|$)/.test(path)) return renderFb(path.replace(/^\/?fb\/?/, ''), new URLSearchParams(query || ''));
+    const r = resolve(path);
+    if (r.kind === 'admin') return renderAdmin(r.a, r.topic);
+    if (r.kind === 'task') return renderTask(r.a, r.t, r.i, r.key);
+    if (r.kind === 'count') return renderCount(r.a, r.d);
+    if (r.kind === 'appliance') return renderAppliance(r.a);
     renderHome();
   }
 

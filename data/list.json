@@ -1,4 +1,13 @@
 {
   "title": "これどうやるの",
-  "appliances": ["coffee"]
+  "appliances": ["coffee"],
+  "feedback": {
+    "repo": "yskgj102/kore-dou-yaru",
+    "kinds": [
+      { "id": "help", "icon": "😵", "label": "わからない・こまった" },
+      { "id": "wrong", "icon": "✏️", "label": "説明や絵がちがう" },
+      { "id": "ok", "icon": "🙆", "label": "うまくできた" },
+      { "id": "wish", "icon": "💡", "label": "そのほか・おねがい" }
+    ]
+  }
 }
