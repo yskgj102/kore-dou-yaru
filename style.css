@@ -145,7 +145,9 @@ h2 { font-size: 17px; margin: 8px 0 5px; color: var(--sub); flex: none; }
 .pager .next.done { background: #2e9d4f; }
 
 /* ほかの手順へ飛ぶボタン */
-.jump { flex: none; display: block; text-align: center; margin: -2px 0 10px; padding: 10px; border-radius: 12px; border: 2px solid var(--c); background: #fff; font-size: 18px; font-weight: 800; color: var(--c); }
+.jumps { flex: none; display: flex; gap: 6px; margin: -2px 0 10px; }
+.jump { flex: 1; display: block; text-align: center; padding: 10px 4px; border-radius: 12px; border: 2px solid var(--c); background: #fff; font-size: 18px; font-weight: 800; color: var(--c); white-space: nowrap; }
+.jumps.many .jump { font-size: 15px; padding: 10px 2px; }
 
 /* 「どれ？」とえらぶコマ */
 .choices { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; padding-bottom: 4px; }

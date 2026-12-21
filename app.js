@@ -206,6 +206,11 @@
     const choices = f.choices
       ? `<nav class="choices ${f.choices.some((c) => c.note) ? 'list' : ''}">${f.choices.map((c) => `<a class="choice" href="${base}${c.to}">${c.image ? `<img src="${esc(c.image)}" alt="">` : ''}<span class="ctext"><b>${rich(c.label)}</b>${c.note ? `<small>${rich(c.note)}</small>` : ''}${c.act ? `<em>${rich(c.act)}</em>` : ''}</span></a>`).join('')}</nav>`
       : '';
+    // ほかの手順へ飛ぶボタン（link は1つ、links は横に並べる）
+    const links = f.links || (f.link ? [f.link] : []);
+    const jumps = links.length
+      ? `<nav class="jumps ${links.length > 1 ? 'many' : ''}">${links.map((l) => `<a class="jump" href="#/a/${esc(a.id)}/${esc(l.task)}/0">▶ ${esc(l.label)}</a>`).join('')}</nav>`
+      : '';
     const pager = f.choices
       ? ''
       : `<nav class="pager">
@@ -219,7 +224,7 @@
       ${f.choices && !f.pic ? '' : framePicture(a, f.pic)}
       <p class="say">${rich(f.text)}</p>
       ${f.tip ? `<div class="tip"><b>ここで迷う</b><span>${rich(f.tip)}</span></div>` : ''}
-      ${f.link ? `<a class="jump" href="#/a/${esc(a.id)}/${esc(f.link.task)}/0">▶ ${esc(f.link.label)}</a>` : ''}
+      ${jumps}
       ${choices}
       ${pager}
     </section>`;

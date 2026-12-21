@@ -38,9 +38,19 @@
       "group": "drink",
       "frames": [
         {
+          "pic": { "image": "images/coffee/check.svg" },
+          "text": "はじめに、この4つを見る。",
+          "tip": "水は右の横から見える。豆はフタを上げて見る。足りなければ下のボタンへ。",
+          "links": [
+            { "task": "water", "label": "水を入れる" },
+            { "task": "beans", "label": "豆を足す" },
+            { "task": "grounds", "label": "カスをすてる" }
+          ]
+        },
+        {
           "pic": { "zoom": "panel", "parts": ["power"] },
-          "text": "左上の電源ボタンを押す。",
-          "tip": "出口からお湯が少し出る（中のすすぎ）。故障じゃない。カップはまだ置かない。"
+          "text": "ランプが全部消えていたら、左上の電源ボタンを押す。",
+          "tip": "もうランプがついていたら押さない（切れてしまう）。押すとお湯が少し出るので、カップはまだ置かない。"
         },
         {
           "pic": { "zoom": "panel", "parts": ["templamp"] },
@@ -106,9 +116,19 @@
       "group": "drink",
       "frames": [
         {
+          "pic": { "image": "images/coffee/check.svg" },
+          "text": "はじめに、この4つを見る。",
+          "tip": "水は右の横から見える。豆はフタを上げて見る。足りなければ下のボタンへ。",
+          "links": [
+            { "task": "water", "label": "水を入れる" },
+            { "task": "beans", "label": "豆を足す" },
+            { "task": "grounds", "label": "カスをすてる" }
+          ]
+        },
+        {
           "pic": { "zoom": "panel", "parts": ["power"] },
-          "text": "左上の電源ボタンを押す。",
-          "tip": "出口からお湯が少し出る（中のすすぎ）。故障じゃない。カップはまだ置かない。"
+          "text": "ランプが全部消えていたら、左上の電源ボタンを押す。",
+          "tip": "もうランプがついていたら押さない（切れてしまう）。押すとお湯が少し出るので、カップはまだ置かない。"
         },
         {
           "pic": { "zoom": "panel", "parts": ["templamp"] },
@@ -144,9 +164,19 @@
       "group": "drink",
       "frames": [
         {
+          "pic": { "image": "images/coffee/check.svg" },
+          "text": "はじめに、この4つを見る。",
+          "tip": "水は右の横から見える。豆はフタを上げて見る。足りなければ下のボタンへ。",
+          "links": [
+            { "task": "water", "label": "水を入れる" },
+            { "task": "beans", "label": "豆を足す" },
+            { "task": "grounds", "label": "カスをすてる" }
+          ]
+        },
+        {
           "pic": { "zoom": "panel", "parts": ["power"] },
-          "text": "左上の電源ボタンを押す。",
-          "tip": "出口からお湯が少し出る（中のすすぎ）。故障じゃない。カップはまだ置かない。"
+          "text": "ランプが全部消えていたら、左上の電源ボタンを押す。",
+          "tip": "もうランプがついていたら押さない（切れてしまう）。押すとお湯が少し出るので、カップはまだ置かない。"
         },
         {
           "pic": { "zoom": "panel", "parts": ["templamp"] },
@@ -171,39 +201,6 @@
       ]
     },
     {
-      "id": "two",
-      "title": "コーヒーを2杯",
-      "icon": "☕☕",
-      "group": "drink",
-      "frames": [
-        {
-          "pic": { "zoom": "panel", "parts": ["power"] },
-          "text": "左上の電源ボタンを押す。",
-          "tip": "出口からお湯が少し出る（中のすすぎ）。故障じゃない。カップはまだ置かない。"
-        },
-        {
-          "pic": { "zoom": "panel", "parts": ["templamp"] },
-          "text": "電源ボタンの右の、小さいランプのチカチカが止まるまで待つ。",
-          "tip": "チカチカ中は温め中。ボタンを押しても動かない。待つだけ。"
-        },
-        {
-          "pic": { "zoom": "spout", "parts": ["spout"] },
-          "text": "カップを2つ、出口の下に左右に並べる。",
-          "tip": "出口の口は2つ。それぞれの下に1つずつ。"
-        },
-        {
-          "pic": { "zoom": "panel", "marks": [2] },
-          "text": "左下の ② を1回押す。",
-          "tip": "① と押しまちがえやすい。② は左の一番下。"
-        },
-        {
-          "pic": { "cups": [ "done", "done" ] },
-          "text": "止まったら、できあがり！",
-          "tip": "1杯のときより時間がかかる。"
-        }
-      ]
-    },
-    {
       "id": "water",
       "title": "水を入れる",
       "short": "水を\n入れる",
@@ -211,7 +208,7 @@
       "group": "care",
       "frames": [
         {
-          "pic": { "zoom": "tank", "parts": ["tank"] },
+          "pic": { "image": "images/coffee/water-0-where.svg" },
           "text": "水タンクは、本体の右の側面の、前のほう。",
           "tip": "夜のうちに入れておくと、朝が楽。"
         },
@@ -252,7 +249,7 @@
         {
           "pic": { "image": "images/coffee/beans-3-amount.svg" },
           "text": "豆が半分より少なければ、足す。",
-          "tip": "豆がなくなると、カス入れと注意のマークが光る。"
+          "tip": "豆がなくなると、カス受けと注意のマークが光る。"
         },
         {
           "pic": { "image": "images/coffee/beans-4-close.svg" },
@@ -271,7 +268,7 @@
         {
           "pic": { "image": "images/coffee/tray-0-float.svg" },
           "text": "トレイの浮きが穴から出てきたら、水をすてる合図。",
-          "tip": "カス入れのマークがチカチカしたときも、すてる。"
+          "tip": "カス受けのマークがチカチカしたときも、すてる。"
         },
         {
           "pic": { "image": "images/coffee/tray-1-out.svg" },
@@ -281,12 +278,12 @@
         {
           "pic": { "image": "images/coffee/tray-2-empty.svg" },
           "text": "カスはゴミ箱へ、トレイの水は流しへ。",
-          "tip": "カス入れはトレイの上にのっていて、いっしょに出てくる。"
+          "tip": "カス受けはトレイの上にのっていて、いっしょに出てくる。洗ったら、のせて戻す。"
         },
         {
           "pic": { "image": "images/coffee/tray-3-in.svg" },
           "text": "トレイごと、奥までしっかり押しこむ。",
-          "tip": "ちゃんと入っていないと、カス入れのマークがついたままになる。"
+          "tip": "ちゃんと入っていないと、カス受けのマークがついたままになる。"
         }
       ]
     },
@@ -302,9 +299,9 @@
           "choices": [
             { "label": "水がチカチカ", "image": "images/coffee/lamp-water-blink-s.svg", "to": 1, "note": "水が足りない", "act": "→ 水を入れる" },
             { "label": "水がついたまま", "image": "images/coffee/lamp-water-on-s.svg", "to": 2, "note": "タンクが奥まで入ってない", "act": "→ 押しこむ" },
-            { "label": "カス入れがチカチカ", "image": "images/coffee/lamp-grounds-blink-s.svg", "to": 3, "note": "カスがいっぱい", "act": "→ カスをすてる" },
-            { "label": "カス入れがついたまま", "image": "images/coffee/lamp-grounds-on-s.svg", "to": 4, "note": "カス入れが入っていない", "act": "→ トレイごと押しこむ" },
-            { "label": "カス入れ＋注意", "image": "images/coffee/lamp-beans-s.svg", "to": 5, "note": "豆がなくなった", "act": "→ 豆を足す" },
+            { "label": "カス受けがチカチカ", "image": "images/coffee/lamp-grounds-blink-s.svg", "to": 3, "note": "カスがいっぱい", "act": "→ カスをすてる" },
+            { "label": "カス受けがついたまま", "image": "images/coffee/lamp-grounds-on-s.svg", "to": 4, "note": "カス受けが入っていない", "act": "→ トレイごと押しこむ" },
+            { "label": "カス受け＋注意", "image": "images/coffee/lamp-beans-s.svg", "to": 5, "note": "豆がなくなった", "act": "→ 豆を足す" },
             { "label": "それ以外", "image": "images/coffee/lamp-warn-s.svg", "to": 6, "note": "注意だけ／ほかのランプ", "act": "→ 家族に連絡" }
           ]
         },
@@ -334,7 +331,7 @@
         },
         {
           "pic": { "image": "images/coffee/lamp-grounds-on.svg" },
-          "text": "カス入れが入っていない → トレイごと奥まで押しこむ。",
+          "text": "カス受けが入っていない → トレイごと奥まで押しこむ。",
           "tip": "一度引き出して、まっすぐ押しこみ直す。",
           "end": true,
           "back": 0,
