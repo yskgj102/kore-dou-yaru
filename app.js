@@ -148,7 +148,16 @@
     }
     const legend = (a.marks || []).map((m) => `<li>${badge(m.n)}<span><b>${esc(m.name)}</b>${m.note ? `<small>${esc(m.note)}</small>` : ''}</span></li>`).join('');
     const settings = (a.settings || []).map((s) => `<li>${rich(s)}</li>`).join('');
-    const tasks = (a.tasks || []).map((t) => `<a class="task" href="#/a/${esc(a.id)}/${esc(t.id)}/0"><span class="tkicon">${esc(t.icon || '▶')}</span><span>${esc(t.title)}</span></a>`).join('');
+    // やりたいことを groups（のむ／おていれ など）ごとに並べる。groups が無ければ1つにまとめる
+    const groups = a.groups && a.groups.length ? a.groups : [{ id: null, title: 'やりたいこと' }];
+    const taskLink = (t, compact) => compact
+      ? `<a class="task mini" href="#/a/${esc(a.id)}/${esc(t.id)}/0"><span class="tkicon">${esc(t.icon || '▶')}</span><span>${esc(t.short || t.title)}</span></a>`
+      : `<a class="task" href="#/a/${esc(a.id)}/${esc(t.id)}/0"><span class="tkicon">${esc(t.icon || '▶')}</span><span>${esc(t.title)}</span></a>`;
+    const tasks = groups.map((g) => {
+      const list = (a.tasks || []).filter((t) => (g.id === null ? true : t.group === g.id));
+      if (!list.length) return '';
+      return `<h2>${esc(g.title)}</h2><nav class="tasks ${g.compact ? 'compact' : ''}">${list.map((t) => taskLink(t, g.compact)).join('')}</nav>`;
+    }).join('');
 
     app.innerHTML = `<section class="screen appliance" style="--c:${esc(a.color || '#888')}">
       ${header(a.name, '#/', a.icon)}
@@ -160,8 +169,7 @@
         </div>
       </div>
       ${settings ? `<ul class="settings">${settings}</ul>` : ''}
-      <h2>やりたいこと</h2>
-      <nav class="tasks">${tasks}</nav>
+      ${tasks}
     </section>`;
 
     if (SHOW_POS) enablePosHelper();

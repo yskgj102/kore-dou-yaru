@@ -10,7 +10,8 @@
   <!-- 本体 -->
   <rect x="30" y="14" width="240" height="378" rx="16" fill="url(#body)"/>
   <!-- 上のふた（豆） -->
-  <rect x="70" y="6" width="160" height="14" rx="6" fill="#2b2b30" stroke="#55555c"/>
+  <rect x="60" y="4" width="130" height="16" rx="6" fill="#2b2b30" stroke="#55555c"/>
+  <rect x="200" y="6" width="40" height="12" rx="4" fill="#2b2b30" stroke="#55555c"/>
 
   <!-- 操作パネル（左：電源・①・②／右：スチーム・③・④／まん中：豆の量） -->
   <rect x="38" y="30" width="224" height="172" rx="12" fill="#cfd3d6" stroke="#8d9298"/>
@@ -40,9 +41,13 @@
   <rect x="120" y="216" width="60" height="40" rx="6" fill="#444"/>
   <rect x="128" y="254" width="12" height="12" rx="2" fill="#888"/>
   <rect x="160" y="254" width="12" height="12" rx="2" fill="#888"/>
-  <!-- スチームのノズル（右） -->
-  <rect x="256" y="210" width="6" height="96" rx="3" fill="#b9bdc2"/>
-  <rect x="254" y="302" width="10" height="18" rx="3" fill="#2b2b30"/>
+  <!-- 水タンク（右の前） -->
+  <rect x="232" y="206" width="30" height="122" rx="5" fill="#9fc3e0" fill-opacity=".55" stroke="#6fa3cf" stroke-width="2"/>
+  <rect x="240" y="210" width="14" height="8" rx="3" fill="#2b2b30"/>
+  <rect x="234" y="276" width="26" height="50" rx="3" fill="#6fa3cf" fill-opacity=".55"/>
+  <!-- スチームのノズル（右の外） -->
+  <rect x="270" y="204" width="6" height="90" rx="3" fill="#b9bdc2"/>
+  <rect x="268" y="290" width="10" height="18" rx="3" fill="#2b2b30"/>
   <!-- トレイ（受け皿） -->
   <rect x="40" y="338" width="220" height="48" rx="8" fill="url(#tray)" stroke="#6b6f75"/>
   <g stroke="#7b8086" stroke-width="2">

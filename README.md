@@ -32,7 +32,8 @@
 | `parts` | 番号を付けない部品（電源・出口など）。`id` `x` `y` `name` |
 | `zooms` | コマで拡大して見せる場所。`[x, y, 幅, 高さ]`（%） |
 | `settings` | うちの設定メモ |
-| `tasks` | やりたいこと。`frames` が1コマずつの中身 |
+| `groups` | やりたいことの見出し（例：のむ／おていれ・こまったとき）。`compact: true` で小さいボタンを4つ横に並べる |
+| `tasks` | やりたいこと。`group` でどの見出しに入るか、`short` は小さいボタン用の短い名前（`\n` で改行）、`frames` が1コマずつの中身 |
 
 コマ（`frames` の1つ）：
 
@@ -47,7 +48,7 @@
 - `{ "zoom": "panel", "marks": [1], "parts": ["spout"] }` … 本体の絵（拡大）で、その番号・部品を光らせる
 - `{ "cups": ["done", "water", "empty"], "now": 1 }` … カップの絵（`empty` から／`water` お湯／`done` できあがり）
 - `{ "emoji": "🚰" }` … 絵文字を大きく
-- `{ "image": "images/xxx.jpg" }` … 好きな画像
+- `{ "image": "images/coffee/water-2-fill.svg" }` … 場面の絵や写真（水を入れる・豆を足す などは `images/coffee/` に置いてある）
 
 ### 写真に差しかえて番号の位置を合わせる
 
