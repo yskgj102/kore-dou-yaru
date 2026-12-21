@@ -5,7 +5,7 @@
       <stop offset="0" stop-color="#1b1b1b"/><stop offset=".5" stop-color="#333338"/><stop offset="1" stop-color="#1b1b1b"/>
     </linearGradient>
     <linearGradient id="tray" x1="0" x2="0" y1="0" y2="1">
-      <stop offset="0" stop-color="#c9ccd1"/><stop offset="1" stop-color="#8d9298"/>
+      <stop offset="0" stop-color="#2c2c31"/><stop offset="1" stop-color="#0e0e10"/>
     </linearGradient>
   </defs>
   <!-- 本体 -->
@@ -17,7 +17,7 @@
   <rect x="46" y="25" width="4" height="7" rx="2" fill="#888"/>
 
   <!-- 操作パネル（縦長） -->
-  <rect x="56" y="42" width="188" height="194" rx="12" fill="#e4e6e8" stroke="#9aa0a6"/>
+  <rect x="56" y="42" width="188" height="194" rx="12" fill="#c9cdd2" stroke="#8a8f95"/>
   <!-- 上の表示の帯：ECO／カス受け／給水／警告 -->
   <rect x="56" y="42" width="188" height="44" rx="12" fill="#4a4d52"/>
   <rect x="56" y="70" width="188" height="16" fill="#4a4d52"/>
@@ -85,10 +85,14 @@
   <rect x="252" y="140" width="16" height="150" rx="3" fill="#6fa3cf" fill-opacity=".55"/>
   <rect x="253" y="60" width="14" height="10" rx="3" fill="#2b2b30"/>
 
-  <!-- 受け皿（トレイ）と穴あきのカップ受け・水位の浮き -->
-  <rect x="40" y="336" width="220" height="50" rx="8" fill="url(#tray)" stroke="#6b6f75"/>
-  <g fill="#7b8086">
-    <circle cx="70" cy="350" r="3"/><circle cx="90" cy="350" r="3"/><circle cx="110" cy="350" r="3"/><circle cx="130" cy="350" r="3"/><circle cx="170" cy="350" r="3"/><circle cx="190" cy="350" r="3"/><circle cx="210" cy="350" r="3"/><circle cx="230" cy="350" r="3"/>
+  <!-- 受け皿（トレイ）：上が銀の穴あき板、前は黒。水位の浮きは赤（公式写真より） -->
+  <rect x="40" y="336" width="220" height="50" rx="8" fill="url(#tray)" stroke="#55585e"/>
+  <rect x="40" y="336" width="220" height="24" rx="6" fill="#cfd2d6" stroke="#8a8f95"/>
+  <g fill="#3c3f44">
+    <circle cx="70" cy="348" r="3"/><circle cx="90" cy="348" r="3"/><circle cx="110" cy="348" r="3"/><circle cx="130" cy="348" r="3"/><circle cx="170" cy="348" r="3"/><circle cx="190" cy="348" r="3"/><circle cx="210" cy="348" r="3"/><circle cx="230" cy="348" r="3"/>
   </g>
-  <circle cx="150" cy="350" r="4" fill="#f4f4f4" stroke="#7b8086"/>
+  <circle cx="150" cy="348" r="4" fill="#e03a2f" stroke="#8a1c14"/>
+  <!-- ミルク用のノズル（正面の左、銀色） -->
+  <rect x="38" y="196" width="12" height="14" rx="4" fill="#111" stroke="#555"/>
+  <rect x="39" y="208" width="10" height="92" rx="5" fill="#c4c8cd" stroke="#7d8288"/>
 </svg>
