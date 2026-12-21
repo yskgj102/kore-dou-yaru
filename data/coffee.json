@@ -298,14 +298,14 @@
       "group": "care",
       "frames": [
         {
-          "text": "パネルの上の灰色の帯。どのマークが光ってる？",
+          "text": "光っているマークをさがす。押すとくわしく出る。",
           "choices": [
-            { "label": "水がチカチカ", "image": "images/coffee/lamp-water-blink.svg", "to": 1 },
-            { "label": "水がついたまま", "image": "images/coffee/lamp-water-on.svg", "to": 2 },
-            { "label": "カス入れがチカチカ", "image": "images/coffee/lamp-grounds-blink.svg", "to": 3 },
-            { "label": "カス入れがついたまま", "image": "images/coffee/lamp-grounds-on.svg", "to": 4 },
-            { "label": "カス入れ＋注意", "image": "images/coffee/lamp-beans.svg", "to": 5 },
-            { "label": "それ以外", "image": "images/coffee/lamp-warn.svg", "to": 6 }
+            { "label": "水がチカチカ", "image": "images/coffee/lamp-water-blink-s.svg", "to": 1, "note": "水が足りない", "act": "→ 水を入れる" },
+            { "label": "水がついたまま", "image": "images/coffee/lamp-water-on-s.svg", "to": 2, "note": "タンクが奥まで入ってない", "act": "→ 押しこむ" },
+            { "label": "カス入れがチカチカ", "image": "images/coffee/lamp-grounds-blink-s.svg", "to": 3, "note": "カスがいっぱい", "act": "→ カスをすてる" },
+            { "label": "カス入れがついたまま", "image": "images/coffee/lamp-grounds-on-s.svg", "to": 4, "note": "カス入れが入っていない", "act": "→ トレイごと押しこむ" },
+            { "label": "カス入れ＋注意", "image": "images/coffee/lamp-beans-s.svg", "to": 5, "note": "豆がなくなった", "act": "→ 豆を足す" },
+            { "label": "それ以外", "image": "images/coffee/lamp-warn-s.svg", "to": 6, "note": "注意だけ／ほかのランプ", "act": "→ 家族に連絡" }
           ]
         },
         {

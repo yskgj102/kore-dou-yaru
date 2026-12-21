@@ -204,7 +204,7 @@
     const prevLabel = f.back != null ? '◀ えらぶ' : '◀ まえ';
     const dots = hasMenu ? '' : frames.map((_, k) => `<i class="${k < i ? 'past' : k === i ? 'cur' : ''}"></i>`).join('');
     const choices = f.choices
-      ? `<nav class="choices">${f.choices.map((c) => `<a class="choice" href="${base}${c.to}">${c.image ? `<img src="${esc(c.image)}" alt="">` : ''}<span>${rich(c.label)}</span></a>`).join('')}</nav>`
+      ? `<nav class="choices ${f.choices.some((c) => c.note) ? 'list' : ''}">${f.choices.map((c) => `<a class="choice" href="${base}${c.to}">${c.image ? `<img src="${esc(c.image)}" alt="">` : ''}<span class="ctext"><b>${rich(c.label)}</b>${c.note ? `<small>${rich(c.note)}</small>` : ''}${c.act ? `<em>${rich(c.act)}</em>` : ''}</span></a>`).join('')}</nav>`
       : '';
     const pager = f.choices
       ? ''

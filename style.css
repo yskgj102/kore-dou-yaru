@@ -155,6 +155,15 @@ h2 { font-size: 17px; margin: 8px 0 5px; color: var(--sub); flex: none; }
 }
 .choice:active { filter: brightness(.92); }
 .choice img { width: 100%; height: auto; display: block; border-radius: 10px; }
+.ctext b { display: block; }
+/* 意味つきの一覧：左に絵、右に「何のしらせか」と「どうする」 */
+.choices.list { grid-template-columns: 1fr; gap: 6px; }
+.choices.list .choice { flex-direction: row; align-items: center; gap: 8px; padding: 4px 8px 4px 4px; text-align: left; }
+.choices.list .choice img { width: 42%; flex: none; }
+.choices.list .ctext { flex: 1; min-width: 0; }
+.choices.list .ctext b { font-size: 16px; line-height: 1.2; }
+.choices.list .ctext small { display: block; font-size: 14px; font-weight: 700; color: #444; line-height: 1.3; margin-top: 2px; }
+.choices.list .ctext em { display: block; font-style: normal; font-size: 14px; font-weight: 800; color: var(--c); line-height: 1.3; }
 
 /* じゅんび中・エラー */
 .empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 22px; line-height: 1.6; }
