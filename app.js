@@ -58,7 +58,9 @@
     // 全体の絵では、番号どうしが重ならないよう lx / ly の位置に出して線でつなぐ
     const callout = !opts.zoom;
     let lines = '';
-    const marks = (a.marks || [])
+    // 全体の絵で部品だけを指すときは、番号は出さない（左の番号とノズルなどが重なるため）
+    const hideMarks = callout && focusParts.length && !focusMarks.length;
+    const marks = (hideMarks ? [] : a.marks || [])
       .filter(inView)
       .map((m) => {
         const on = focusMarks.includes(m.n);
@@ -77,12 +79,19 @@
       .map((p) => `<span class="part" style="left:${p.x}%;top:${p.y}%"><i class="ring"></i><b>${esc(p.name)}</b></span>`)
       .join('');
 
+    // ランプ：絵ではふだん消えている。lit: { temp: 'blink' | 'on' } のときだけ黄色く光らせる
+    const lit = opts.lit || {};
+    const lamps = (a.lamps || [])
+      .filter((l) => lit[l.id] && inView(l))
+      .map((l) => `<span class="lamp ${lit[l.id] === 'blink' ? 'blink' : 'on'} ${esc(l.kind || '')}" style="left:${l.x}%;top:${l.y}%"></span>`)
+      .join('');
+
     const stageStyle = `width:${(100 / zw) * 100}%;height:${(100 / zh) * 100}%;left:${(-zx / zw) * 100}%;top:${(-zy / zh) * 100}%`;
     return `<div class="picwrap"><div class="pic ${opts.zoom ? 'zoomed' : 'whole'}" style="aspect-ratio:${ratio};--r:${ratio}">
       <div class="stage" style="${stageStyle}">
         <img src="${esc(a.picture)}" alt="${esc(a.name)}の絵" draggable="false">
         ${lines ? `<svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none">${lines}</svg>` : ''}
-        ${marks}${parts}
+        ${lamps}${marks}${parts}
       </div></div></div>`;
   }
 
@@ -186,6 +195,16 @@
       ${tasks}
     </section>`;
 
+    // 「うちは …」の行を長押しすると管理者メニュー
+    const model = app.querySelector('.model');
+    if (model && a.admin) {
+      let timer = null;
+      const stop = () => clearTimeout(timer);
+      model.addEventListener('pointerdown', () => { stop(); timer = setTimeout(() => go(`#/a/${a.id}/admin`), 900); });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => model.addEventListener(ev, stop));
+      model.addEventListener('contextmenu', (e) => e.preventDefault());
+    }
+
     if (SHOW_POS) enablePosHelper();
   }
 
@@ -203,6 +222,45 @@
       const y = (((e.clientY - r.top) / r.height) * 100).toFixed(1);
       out.textContent = `"x": ${x}, "y": ${y}`;
     });
+  }
+
+  // ---------- 管理者メニュー（家電ページの「うちは …」を長押しで開く。親には見せない細かい手順） ----------
+  function renderAdmin(a, topicId) {
+    const ad = a.admin;
+    if (!ad) return renderAppliance(a);
+    const color = `--c:${esc(a.color || '#888')}`;
+    const topic = topicId && (ad.topics || []).find((x) => x.id === topicId);
+    if (!topic) {
+      const groups = ad.groups && ad.groups.length ? ad.groups : [{ id: null, title: '' }];
+      const list = groups.map((g) => {
+        const ts = (ad.topics || []).filter((t) => (g.id === null ? true : t.group === g.id));
+        if (!ts.length) return '';
+        return `${g.title ? `<h2>${esc(g.title)}</h2>` : ''}<nav class="admlist">${ts.map((t) => `<a class="adm" href="#/a/${esc(a.id)}/admin/${esc(t.id)}"><span class="tkicon">${esc(t.icon || '▶')}</span><span><b>${rich(t.title)}</b>${t.sub ? `<small>${rich(t.sub)}</small>` : ''}</span></a>`).join('')}</nav>`;
+      }).join('');
+      app.innerHTML = `<section class="screen doc" style="${color}">
+        ${header(ad.title || '管理者メニュー', `#/a/${a.id}`, '🔧')}
+        ${ad.lead ? `<p class="doclead">${rich(ad.lead)}</p>` : ''}
+        ${list}
+      </section>`;
+      return;
+    }
+    const meta = [['いつ', topic.when], ['時間', topic.time], ['用意', topic.need]]
+      .filter(([, v]) => v).map(([k, v]) => `<li><b>${k}</b><span>${rich(v)}</span></li>`).join('');
+    const blocks = (topic.blocks || []).map((b) => `<section class="blk">
+        ${b.h ? `<h3>${rich(b.h)}</h3>` : ''}
+        ${b.pic ? `<div class="docpic">${framePicture(a, b.pic)}</div>` : ''}
+        ${b.p ? `<p>${rich(b.p)}</p>` : ''}
+        ${b.steps ? `<ol class="steps">${b.steps.map((x) => `<li>${rich(x)}</li>`).join('')}</ol>` : ''}
+        ${b.list ? `<ul class="dl">${b.list.map((x) => `<li>${rich(x)}</li>`).join('')}</ul>` : ''}
+        ${b.warn ? `<div class="tip"><b>注意</b><span>${rich(b.warn)}</span></div>` : ''}
+      </section>`).join('');
+    app.innerHTML = `<section class="screen doc" style="${color}">
+      ${header(topic.title, `#/a/${a.id}/admin`, topic.icon)}
+      ${meta ? `<ul class="meta">${meta}</ul>` : ''}
+      ${blocks}
+      ${topic.source ? `<p class="src">${rich(topic.source)}</p>` : ''}
+      <a class="backadm" href="#/a/${esc(a.id)}/admin">◀ 管理者メニューにもどる</a>
+    </section>`;
   }
 
   // ---------- のむ：「何を」「何杯」から手順を組み立てる ----------
@@ -339,6 +397,7 @@
     window.scrollTo(0, 0);
     if (parts[0] === 'a' && DATA.items[parts[1]]) {
       const a = DATA.items[parts[1]];
+      if (parts[2] === 'admin') return renderAdmin(a, parts[3]);
       if (parts[2] === 'make') {
         const d = drinkOf(a, parts[3]);
         if (d && parts[4]) return renderTask(a, buildMake(a, d, Math.max(1, parseInt(parts[4], 10) || 1)), parseInt(parts[5] || '0', 10));
