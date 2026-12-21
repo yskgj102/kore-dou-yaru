@@ -221,6 +221,12 @@ h2 { font-size: 17px; margin: 8px 0 5px; color: var(--sub); flex: none; }
 .choices.list.few .ctext { padding: 0 4px 2px; }
 .choices.list.few .ctext b { font-size: 19px; }
 
+/* 絵の下に小さく横ならび（はじめの確認のコマなど） */
+.choices.row { flex: none; overflow: visible; grid-template-columns: 1fr 1fr; gap: 8px; padding-bottom: 0; }
+.choices.row .choice { padding: 4px 4px 6px; gap: 2px; }
+.choices.row .ctext b { font-size: 16px; line-height: 1.2; }
+.choices.row .ctext em { display: block; font-style: normal; font-size: 14px; font-weight: 800; color: var(--c); line-height: 1.3; }
+
 /* じゅんび中・エラー */
 .empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 22px; line-height: 1.6; }
 .empty .big { font-size: 80px; margin: 0; }

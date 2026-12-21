@@ -341,8 +341,10 @@
     let ret = null;
     try { ret = JSON.parse(sessionStorage.getItem('ret') || 'null'); } catch (e) { ret = null; }
     if (ret && ret.hash.startsWith(base)) ret = null;
+    // choiceStyle: "row" … 絵の下に小さく2つ横ならび（ほかの絵や文といっしょに1画面に入れるとき）
+    const choiceCls = f.choiceStyle === 'row' ? 'row' : `${f.choices && f.choices.some((c) => c.note) ? 'list' : ''} ${f.choices && f.choices.length <= 2 ? 'few' : ''}`;
     const choices = f.choices
-      ? `<nav class="choices ${f.choices.some((c) => c.note) ? 'list' : ''} ${f.choices.length <= 2 ? 'few' : ''}">${f.choices.map((c) => `<a class="choice" href="${base}${c.to}">${c.image ? `<img src="${esc(c.image)}" alt="">` : ''}<span class="ctext"><b>${rich(c.label)}</b>${c.note ? `<small>${rich(c.note)}</small>` : ''}${c.act ? `<em>${rich(c.act)}</em>` : ''}</span></a>`).join('')}</nav>`
+      ? `<nav class="choices ${choiceCls}">${f.choices.map((c) => `<a class="choice" href="${base}${c.to}">${c.image ? `<img src="${esc(c.image)}" alt="">` : ''}<span class="ctext"><b>${rich(c.label)}</b>${c.note ? `<small>${rich(c.note)}</small>` : ''}${c.act ? `<em>${rich(c.act)}</em>` : ''}</span></a>`).join('')}</nav>`
       : '';
     // ほかの手順へ飛ぶボタン（link は1つ、links は横に並べる）
     const links = f.links || (f.link ? [f.link] : []);

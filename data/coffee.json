@@ -240,30 +240,16 @@
       {
         "pic": { "image": "images/coffee/check.svg" },
         "text": "はじめに、この4つを見る。",
-        "tip": "水は右の横から見える。豆はフタを上げて見る。足りなければ下のボタンへ。",
+        "tip": "水・豆・カスが足りなければ ▶ のボタンへ。電源は、パネルのランプを見て下でえらぶ。",
         "links": [
           { "task": "water", "label": "水を入れる" },
           { "task": "beans", "label": "豆を足す" },
           { "task": "grounds", "label": "カスをすてる" }
-        ]
-      },
-      {
-        "text": "パネルのランプは？",
+        ],
+        "choiceStyle": "row",
         "choices": [
-          {
-            "label": "ランプがついている",
-            "image": "images/coffee/panel-on-s.svg",
-            "to": 5,
-            "note": "電源はもう入っている",
-            "act": "→ 押さずに 次へ"
-          },
-          {
-            "label": "全部まっくら",
-            "image": "images/coffee/panel-off-s.svg",
-            "to": 2,
-            "note": "電源が切れている",
-            "act": "→ 電源を入れる"
-          }
+          { "label": "ランプがついている", "image": "images/coffee/panel-on-s.svg", "to": 4, "act": "→ 押さずに次へ" },
+          { "label": "全部まっくら", "image": "images/coffee/panel-off-s.svg", "to": 1, "act": "→ 電源を入れる" }
         ]
       },
       {
