@@ -323,3 +323,63 @@ h2 { font-size: 17px; margin: 8px 0 5px; color: var(--sub); flex: none; }
   .kind span { font-size: 24px; }
   .where span { -webkit-line-clamp: 1; }
 }
+
+/* ② 家電ページの見た目：枠線と影をなくし、白い面と余白だけで分ける。
+   色はボタン番号のオレンジだけ（ほかの画面には影響しないよう .appliance の中だけ） */
+.appliance { --line: #ebe1d3; --soft: #6f655a; width: 100%; max-width: 560px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+.appliance .bar { min-height: 52px; gap: 12px; }
+.appliance .back { font-size: 16px; padding: 12px 14px; border: 0; border-radius: 12px; }
+.appliance .back:active, .appliance .drink:active, .appliance .task:active { filter: none; background: #f3e8d9; }
+.appliance .bar h1 { font-size: 22px; }
+.appliance .hicon { font-size: 22px; }
+.appliance .model { font-size: 13px; margin: 2px 0 8px; color: var(--soft); }
+.appliance .model b { font-weight: 600; color: inherit; }
+
+.appliance .apptop { gap: 16px; }
+.appliance .pic { background: transparent; border-radius: 0; }
+.appliance .num { width: 26px; height: 26px; font-size: 15px; font-weight: 700; border: 0; box-shadow: none; }
+.appliance .pin .num { box-shadow: 0 0 0 2px var(--bg); }
+.appliance .num.inline { width: 1.4em; height: 1.4em; font-size: .85em; }
+.appliance .lines line { stroke-width: 1.5; }
+.appliance .legend { gap: 12px; }
+.appliance .legend li { gap: 10px; }
+.appliance .legend b { font-size: 16px; font-weight: 700; }
+.appliance .legend small { color: var(--soft); }
+
+.appliance .settings { margin: 10px 0 0; padding: 0; background: none; border: 0; border-radius: 0; font-size: 14px; line-height: 1.45; }
+.appliance .settings li { padding: 5px 0; border-top: 1px solid var(--line); }
+.appliance .settings li:last-child { border-bottom: 1px solid var(--line); }
+
+.appliance h2 { font-size: 14px; font-weight: 700; margin: 12px 0 6px; color: var(--soft); }
+.appliance .drink, .appliance .task { background: #fff; color: var(--ink); border: 0; border-radius: 14px; }
+.appliance .drink { gap: 10px; min-height: 56px; padding: 8px 12px; }
+.appliance .drink .glass { color: #a08c77; }
+.appliance .dtext b { font-size: 16px; }
+.appliance .dtext small { font-size: 12px; font-weight: 500; color: var(--soft); opacity: 1; }
+.appliance .dtext .num { width: 17px; height: 17px; font-size: 11px; background: var(--num); color: #fff; }
+.nb { white-space: nowrap; }
+.appliance .tasks.compact { gap: 8px; }
+.appliance .task.mini { min-height: 66px; font-size: 13px; }
+.appliance .task.mini .tkicon { font-size: 20px; }
+
+/* 背の高い画面では、余った高さをボタンにも分ける */
+@media (min-height: 780px) {
+  .appliance .drink { min-height: 72px; }
+  .appliance .dtext b { font-size: 17px; }
+  .appliance .dtext small { font-size: 13px; }
+  .appliance .task.mini { min-height: 84px; font-size: 14px; }
+  .appliance .task.mini .tkicon { font-size: 24px; }
+  .appliance .settings { font-size: 15px; }
+  .appliance .settings li { padding: 8px 0; }
+  .appliance h2 { margin: 18px 0 8px; }
+}
+@media (max-height: 700px) {
+  .appliance .legend { gap: 8px; }
+  .appliance .settings li { padding: 3px 0; }
+  .appliance .settings { font-size: 13.5px; margin-top: 6px; }
+  .appliance h2 { margin: 8px 0 5px; }
+}
+@media (max-width: 380px) {
+  .appliance .drink { gap: 8px; padding: 8px 10px; }
+  .appliance .dtext b { font-size: 15px; }
+}

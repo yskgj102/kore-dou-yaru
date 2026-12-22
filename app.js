@@ -192,7 +192,7 @@
       ? `<a class="task mini" href="#/a/${esc(a.id)}/${esc(t.id)}/0"><span class="tkicon">${esc(t.icon || '▶')}</span><span>${esc(t.short || t.title)}</span></a>`
       : `<a class="task" href="#/a/${esc(a.id)}/${esc(t.id)}/0"><span class="tkicon">${esc(t.icon || '▶')}</span><span>${esc(t.title)}</span></a>`;
     const drinks = (a.drinks || []).length
-      ? `<h2>${esc((a.make && a.make.title) || 'のむ')}</h2><nav class="drinks">${a.drinks.map((d) => `<a class="drink" href="#/a/${esc(a.id)}/make/${esc(d.id)}">${d.mix ? mixGlass(d.mix) : `<span class="tkicon">${esc(d.icon || '☕')}</span>`}<span class="dtext"><b>${esc(d.name)}</b>${d.desc ? `<small>${rich(d.desc)}</small>` : ''}</span></a>`).join('')}</nav>`
+      ? `<h2>${esc((a.make && a.make.title) || 'のむ')}</h2><nav class="drinks">${a.drinks.map((d) => `<a class="drink" href="#/a/${esc(a.id)}/make/${esc(d.id)}">${d.mix ? mixGlass(d.mix) : `<span class="tkicon">${esc(d.icon || '☕')}</span>`}<span class="dtext"><b>${esc(d.name)}</b>${d.desc ? `<small>${rich(d.desc).replace(/（[^）]*）/g, '<span class="nb">$&</span>')}</small>` : ''}</span></a>`).join('')}</nav>`
       : '';
     const tasks = groups.map((g) => {
       const list = (a.tasks || []).filter((t) => (g.id === null ? true : t.group === g.id));
